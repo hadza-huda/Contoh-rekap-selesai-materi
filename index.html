@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -15,6 +14,7 @@
 <style>
 :root {
   --green: #14532d;
+  --green-light: #166534;
   --gold: #d4af37;
   --bg: #f1f5f1;
 }
@@ -25,15 +25,158 @@ body {
   background: var(--bg);
   color: #1f2937;
 }
+
+/* ===== TAMPILAN UTAMA / COVER SEPERTI GAMBAR ===== */
+#cover-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #e2e8f0;
+}
+.cover-frame {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 9 / 15.5;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  background: url('./DEPAN DS.jpg') center / 100% 100% no-repeat;
+}
+.cover-controls {
+  position: absolute;
+  left: 50%;
+  top: 56.5%;
+  transform: translate(-50%, -50%);
+  width: 78%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.name-box {
+  position: relative;
+  width: 100%;
+}
+.name-box input {
+  width: 100%;
+  padding: 12px 40px 12px 14px;
+  border: 2px solid #475569;
+  background: rgba(168, 199, 250, 0.96);
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 4px;
+  outline: none;
+}
+.name-box input::placeholder {
+  color: #1e293b;
+  letter-spacing: 0.5px;
+}
+.clear-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #0f172a;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.saved-select-wrap {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid #14532d;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+.saved-select-wrap select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: bold;
+  color: #14532d;
+  padding: 4px 2px;
+  outline: none;
+}
+.btn-masuk {
+  width: 66%;
+  padding: 11px 14px;
+  margin: 2px 0 0;
+  border: 2px solid #475569;
+  border-radius: 4px;
+  background: rgba(206, 240, 174, 0.97);
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+.btn-admin-cover {
+  margin-top: 2px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(20, 83, 45, 0.92);
+  color: #fff;
+  font-size: 12px;
+}
+
+/* ===== APLIKASI UTAMA ===== */
+#app-screen { display: none; }
 header {
   background: linear-gradient(135deg,#14532d,#166534);
   color: white;
-  padding: 25px 15px;
+  padding: 20px 15px;
   text-align: center;
   border-bottom: 4px solid var(--gold);
 }
-header h1 { margin: 0 0 10px; font-size: 23px; }
-header p { margin: 0; font-size: 13px; }
+header h1 { margin: 0 0 8px; font-size: 22px; }
+header p { margin: 2px 0; font-size: 13px; }
+.topbar-meta {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.pill {
+  background: rgba(255,255,255,0.16);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.tab-bar {
+  max-width: 1100px;
+  margin: 14px auto 0;
+  padding: 0 15px;
+  display: flex;
+  gap: 8px;
+}
+.tab-btn {
+  flex: 1;
+  background: #dce5dc;
+  color: #14532d;
+  padding: 12px;
+  border-radius: 9px;
+  margin: 0;
+}
+.tab-btn.active {
+  background: var(--green);
+  color: #fff;
+  border-bottom: 3px solid var(--gold);
+}
 main {
   max-width: 1100px;
   margin: auto;
@@ -84,6 +227,7 @@ button {
 .secondary { background: #e5e7eb; color: #111827; }
 .gold { background: #d4af37; color: #17230e; }
 .danger { background: #fee2e2; color: #991b1b; }
+.hidden { display: none !important; }
 .stats {
   display: grid;
   grid-template-columns: repeat(3,1fr);
@@ -137,213 +281,388 @@ footer {
   header h1 { font-size: 20px; }
   main { padding: 10px; }
   .card { padding: 15px; }
+  .cover-frame { aspect-ratio: 9 / 16; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <h1>REKAP PENYELESAIAN MATERI AJAR</h1>
-  <p>Ma’had Al-Islam Darussalam</p>
-  <p>Catatan capaian materi pembelajaran</p>
-</header>
+<!-- ===== HALAMAN UTAMA (COVER SEPERTI GAMBAR) ===== -->
+<section id="cover-screen">
+  <div class="cover-frame">
+    <div class="cover-controls">
+      <div class="name-box">
+        <input id="coverNama" list="daftarNamaList" placeholder="TULIS NAMA" autocomplete="off">
+        <button type="button" id="btnClearNama" class="clear-btn" title="Hapus cepat nama">×</button>
+        <datalist id="daftarNamaList"></datalist>
+      </div>
 
-<main>
+      <div id="savedSelectWrap" class="saved-select-wrap hidden">
+        <select id="savedNamaSelect">
+          <option value="">-- Nama Asatidz Tersimpan --</option>
+        </select>
+      </div>
 
-<section class="card">
-<h2>📝 Input Capaian Materi</h2>
-
-<form id="form">
-<input type="hidden" id="editId">
-
-<div class="grid">
-<div>
-<label>Tanggal KBM</label>
-<input type="date" id="tanggal" required>
-</div>
-<div>
-<label>Nama Guru</label>
-<input id="guru" placeholder="Nama guru pengampu" required>
-</div>
-<div>
-<label>Kelas / Jenjang</label>
-<input id="kelas" placeholder="Contoh: Kelas 7 / Tsanawiyah" required>
-</div>
-<div>
-<label>Mata Pelajaran</label>
-<input id="mapel" placeholder="Nama mata pelajaran" required>
-</div>
-<div>
-<label>Jam Ke / Sesi</label>
-<input id="jam" placeholder="Jam ke-1 atau 08.00–09.00">
-</div>
-<div>
-<label>Bab / Pokok Bahasan</label>
-<input id="bab" placeholder="Bab atau pokok bahasan">
-</div>
-</div>
-
-<label>Materi yang Direncanakan / Diajarkan</label>
-<textarea id="materi" required></textarea>
-
-<label>Status Materi</label>
-<select id="status" required>
-<option value="Selesai">Selesai</option>
-<option value="Tidak Selesai">Tidak Selesai</option>
-</select>
-
-<label>Alasan (jika tidak selesai)</label>
-<select id="alasan">
-<option value="">-- Pilih alasan --</option>
-<option>Waktu KBM terbatas</option>
-<option>Materi terlalu banyak</option>
-<option>Santri belum memahami materi</option>
-<option>Gangguan kegiatan / agenda Ma’had</option>
-<option>Guru berhalangan</option>
-<option>Lainnya</option>
-</select>
-
-<label>Materi yang Belum Selesai / Sisa Materi</label>
-<textarea id="sisa"></textarea>
-
-<label>Rencana Tindak Lanjut / Pertemuan Berikutnya</label>
-<textarea id="tindak"></textarea>
-
-<label>Catatan Tambahan</label>
-<textarea id="catatan"></textarea>
-
-<br>
-<button class="primary" type="submit">💾 Simpan Rekapan</button>
-<button class="secondary" type="button" onclick="resetForm()">Bersihkan Form</button>
-</form>
+      <button type="button" id="btnDaftarMasuk" class="btn-masuk">DAFTAR/MASUK</button>
+      <button type="button" id="btnBukaAdminCover" class="btn-admin-cover">🔒 Tab Admin</button>
+    </div>
+  </div>
 </section>
 
-<section class="card">
-<h2>📊 Ringkasan Seluruh Rekapan</h2>
-<div class="stats">
-<div class="stat">
-<strong id="total">0</strong>
-<span>Total Catatan KBM</span>
-</div>
-<div class="stat">
-<strong id="selesai">0</strong>
-<span>Materi Selesai</span>
-</div>
-<div class="stat">
-<strong id="belum">0</strong>
-<span>Materi Tidak Selesai</span>
-</div>
-</div>
-</section>
+<!-- ===== APLIKASI REKAP ===== -->
+<div id="app-screen">
+  <header>
+    <h1>REKAP PENYELESAIAN MATERI AJAR</h1>
+    <p>Ma’had Al-Islam Darussalam</p>
+    <p>Catatan capaian materi pembelajaran</p>
+    <div class="topbar-meta">
+      <span class="pill" id="badgeGuru">Asatidz: -</span>
+      <button type="button" class="secondary" onclick="kembaliKeCover()">Ganti Nama / Halaman Utama</button>
+    </div>
+  </header>
 
-<section class="card">
-<h2>📚 Rekapan Semua Capaian Materi</h2>
-<div class="grid">
-<div>
-<label>Filter Guru</label>
-<input id="filterGuru" placeholder="Nama guru..." oninput="render()">
-</div>
-<div>
-<label>Filter Kelas</label>
-<input id="filterKelas" placeholder="Nama kelas..." oninput="render()">
-</div>
-<div>
-<label>Filter Mata Pelajaran</label>
-<input id="filterMapel" placeholder="Mata pelajaran..." oninput="render()">
-</div>
-<div>
-<label>Filter Status</label>
-<select id="filterStatus" onchange="render()">
-<option value="">Semua Status</option>
-<option>Selesai</option>
-<option>Tidak Selesai</option>
-</select>
-</div>
-</div>
+  <div class="tab-bar">
+    <button type="button" id="tabInputBtn" class="tab-btn active" onclick="pindahTab('input')">📝 Input Capaian Materi</button>
+    <button type="button" id="tabAdminBtn" class="tab-btn" onclick="pindahTab('admin')">🔒 Admin Rekap</button>
+  </div>
 
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Tanggal</th>
-<th>Guru</th>
-<th>Kelas</th>
-<th>Mapel / Jam</th>
-<th>Materi Ajar</th>
-<th>Status</th>
-<th>Alasan</th>
-<th>Materi Belum Selesai</th>
-<th>Tindak Lanjut</th>
-<th>Aksi</th>
-</tr>
-</thead>
-<tbody id="dataTabel"></tbody>
-</table>
+  <main>
+    <!-- TAB 1: INPUT CAPAIAN MATERI -->
+    <div id="panelInput">
+      <section class="card">
+        <h2>📝 Input Capaian Materi</h2>
+
+        <form id="form">
+          <input type="hidden" id="editId">
+
+          <div class="grid">
+            <div>
+              <label>Tanggal KBM</label>
+              <input type="date" id="tanggal" required>
+            </div>
+            <div>
+              <label>Nama Guru</label>
+              <input id="guru" placeholder="Nama guru pengampu" required>
+            </div>
+            <div>
+              <label>Kelas / Jenjang</label>
+              <input id="kelas" placeholder="Contoh: Kelas 7 / Tsanawiyah" required>
+            </div>
+            <div>
+              <label>Mata Pelajaran</label>
+              <input id="mapel" placeholder="Nama mata pelajaran" required>
+            </div>
+            <div>
+              <label>Jam Ke / Sesi</label>
+              <input id="jam" placeholder="Jam ke-1 atau 08.00–09.00">
+            </div>
+            <div>
+              <label>Bab / Pokok Bahasan</label>
+              <input id="bab" placeholder="Bab atau pokok bahasan">
+            </div>
+          </div>
+
+          <label>Materi yang Direncanakan / Diajarkan</label>
+          <textarea id="materi" required></textarea>
+
+          <label>Status Materi</label>
+          <select id="status" required>
+            <option value="Selesai">Selesai</option>
+            <option value="Tidak Selesai">Tidak Selesai</option>
+          </select>
+
+          <label>Alasan (jika tidak selesai)</label>
+          <select id="alasan">
+            <option value="">-- Pilih alasan --</option>
+            <option>Waktu KBM terbatas</option>
+            <option>Materi terlalu banyak</option>
+            <option>Santri belum memahami materi</option>
+            <option>Gangguan kegiatan / agenda Ma’had</option>
+            <option>Guru berhalangan</option>
+            <option>Lainnya</option>
+          </select>
+
+          <label>Materi yang Belum Selesai / Sisa Materi</label>
+          <textarea id="sisa"></textarea>
+
+          <label>Rencana Tindak Lanjut / Pertemuan Berikutnya</label>
+          <textarea id="tindak"></textarea>
+
+          <label>Catatan Tambahan</label>
+          <textarea id="catatan"></textarea>
+
+          <br>
+          <button class="primary" type="submit">💾 Simpan Rekapan</button>
+          <button class="secondary" type="button" onclick="resetForm()">Bersihkan Form</button>
+        </form>
+        <p id="pesan"></p>
+      </section>
+    </div>
+
+    <!-- TAB 2: KHUSUS ADMIN (PASSWORD: 12345) -->
+    <div id="panelAdmin" class="hidden">
+      <section id="adminLockCard" class="card">
+        <h2>🔒 Kunci Tab Admin</h2>
+        <p>Masukkan password admin untuk membuka data rekap, mengedit, atau menghapus isi rekap.</p>
+        <div class="grid">
+          <div>
+            <label>Password Admin</label>
+            <input type="password" id="adminPassInput" placeholder="Masukkan password admin">
+          </div>
+        </div>
+        <button class="primary" type="button" onclick="bukaAdmin()">Buka Data Admin</button>
+        <p id="adminPesan" style="color:#991b1b;font-weight:bold;"></p>
+      </section>
+
+      <div id="adminDataWrap" class="hidden">
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h2 style="margin:0;">📊 Ringkasan Seluruh Rekapan</h2>
+            <button class="secondary" type="button" onclick="kunciAdmin()">🔒 Kunci Kembali</button>
+          </div>
+          <br>
+          <div class="stats">
+            <div class="stat"><strong id="total">0</strong><span>Total Catatan KBM</span></div>
+            <div class="stat"><strong id="selesai">0</strong><span>Materi Selesai</span></div>
+            <div class="stat"><strong id="belum">0</strong><span>Materi Tidak Selesai</span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>📚 Rekapan Semua Capaian Materi</h2>
+          <div class="grid">
+            <div>
+              <label>Filter Guru</label>
+              <input id="filterGuru" placeholder="Nama guru..." oninput="render()">
+            </div>
+            <div>
+              <label>Filter Kelas</label>
+              <input id="filterKelas" placeholder="Nama kelas..." oninput="render()">
+            </div>
+            <div>
+              <label>Filter Mata Pelajaran</label>
+              <input id="filterMapel" placeholder="Mata pelajaran..." oninput="render()">
+            </div>
+            <div>
+              <label>Filter Status</label>
+              <select id="filterStatus" onchange="render()">
+                <option value="">Semua Status</option>
+                <option>Selesai</option>
+                <option>Tidak Selesai</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Guru</th>
+                  <th>Kelas</th>
+                  <th>Mapel / Jam</th>
+                  <th>Materi Ajar</th>
+                  <th>Status</th>
+                  <th>Alasan</th>
+                  <th>Materi Belum Selesai</th>
+                  <th>Tindak Lanjut</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="dataTabel"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>⚠️ Daftar Materi yang Belum Selesai</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Guru</th>
+                  <th>Kelas / Mapel</th>
+                  <th>Materi yang Belum Selesai</th>
+                  <th>Alasan</th>
+                  <th>Rencana Tindak Lanjut</th>
+                </tr>
+              </thead>
+              <tbody id="tabelBelum"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>🗃️ Cadangan dan Pemulihan Data</h2>
+          <p>Data tersimpan di browser perangkat ini. Cadangkan secara berkala agar tidak hilang.</p>
+          <button class="gold" onclick="exportJSON()">⬇ Cadangkan Data JSON</button>
+          <button class="primary" onclick="exportCSV()">⬇ Ekspor Excel / CSV</button>
+          <label>Import cadangan JSON</label>
+          <input type="file" id="importFile" accept=".json">
+          <button class="secondary" onclick="importJSON()">⬆ Pulihkan Data JSON</button>
+          <button class="danger" onclick="hapusSemua()">Hapus Semua Data</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Ma’had Al-Islam Darussalam<br>
+    Rekap Penyelesaian Materi Ajar
+  </footer>
 </div>
-</section>
-
-<section class="card">
-<h2>⚠️ Daftar Materi yang Belum Selesai</h2>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Tanggal</th>
-<th>Guru</th>
-<th>Kelas / Mapel</th>
-<th>Materi yang Belum Selesai</th>
-<th>Alasan</th>
-<th>Rencana Tindak Lanjut</th>
-</tr>
-</thead>
-<tbody id="tabelBelum"></tbody>
-</table>
-</div>
-</section>
-
-<section class="card">
-<h2>🗃️ Cadangan dan Pemulihan Data</h2>
-<p>Data tersimpan di browser perangkat ini. Cadangkan secara berkala agar tidak hilang.</p>
-<button class="gold" onclick="exportJSON()">⬇ Cadangkan Data JSON</button>
-<button class="primary" onclick="exportCSV()">⬇ Ekspor Excel / CSV</button>
-<label>Import cadangan JSON</label>
-<input type="file" id="importFile" accept=".json">
-<button class="secondary" onclick="importJSON()">⬆ Pulihkan Data JSON</button>
-<button class="danger" onclick="hapusSemua()">Hapus Semua Data</button>
-<p id="pesan"></p>
-</section>
-
-</main>
-
-<footer>
-Ma’had Al-Islam Darussalam<br>
-Rekap Penyelesaian Materi Ajar
-</footer>
 
 <script>
 const KEY = "rekapDarussalamPWA";
+const KEY_GURU = "rekapDarussalamGuruList";
+const ADMIN_PASS = "12345";
+
 let records = [];
+let guruList = [];
+let adminUnlocked = false;
+let currentGuru = "";
 
 try {
   records = JSON.parse(localStorage.getItem(KEY) || "[]");
   if (!Array.isArray(records)) records = [];
-} catch(e) {
-  records = [];
-}
+} catch(e) { records = []; }
+
+try {
+  guruList = JSON.parse(localStorage.getItem(KEY_GURU) || "[]");
+  if (!Array.isArray(guruList)) guruList = [];
+} catch(e) { guruList = []; }
 
 const $ = id => document.getElementById(id);
-
 $("tanggal").value = new Date().toLocaleDateString("en-CA");
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&","<":"<",">":">",'"':""","'":"'"
+  }[c]));
+}
 
 function save() {
   localStorage.setItem(KEY, JSON.stringify(records));
+}
+
+function saveGuruList() {
+  localStorage.setItem(KEY_GURU, JSON.stringify(guruList));
+}
+
+function renderGuruOptions() {
+  const select = $("savedNamaSelect");
+  const list = $("daftarNamaList");
+  select.innerHTML = `<option value="">-- Nama Asatidz Tersimpan --</option>`;
+  list.innerHTML = "";
+
+  guruList.forEach(nama => {
+    const opt = document.createElement("option");
+    opt.value = nama;
+    opt.textContent = nama;
+    select.appendChild(opt);
+
+    const dOpt = document.createElement("option");
+    dOpt.value = nama;
+    list.appendChild(dOpt);
+  });
+
+  $("savedSelectWrap").classList.toggle("hidden", guruList.length === 0);
+}
+
+function toggleClearButton() {
+  $("btnClearNama").style.display = $("coverNama").value.trim() ? "flex" : "none";
+}
+
+$("coverNama").addEventListener("input", toggleClearButton);
+$("btnClearNama").addEventListener("click", () => {
+  $("coverNama").value = "";
+  $("savedNamaSelect").value = "";
+  toggleClearButton();
+  $("coverNama").focus();
+});
+
+$("savedNamaSelect").addEventListener("change", () => {
+  if ($("savedNamaSelect").value) {
+    $("coverNama").value = $("savedNamaSelect").value;
+    toggleClearButton();
+  }
+});
+
+function masukAplikasi(nama, bukaAdmin = false) {
+  currentGuru = nama;
+  if (nama && !guruList.some(n => n.toLowerCase() === nama.toLowerCase())) {
+    guruList.unshift(nama);
+    saveGuruList();
+    renderGuruOptions();
+  }
+  $("badgeGuru").textContent = "Asatidz: " + (nama || "Tamu");
+  $("guru").value = nama || "";
+  $("cover-screen").style.display = "none";
+  $("app-screen").style.display = "block";
+  pindahTab(bukaAdmin ? "admin" : "input");
+}
+
+$("btnDaftarMasuk").addEventListener("click", () => {
+  const nama = $("coverNama").value.trim();
+  if (!nama) {
+    alert("Silakan tulis atau pilih nama asatidz terlebih dahulu.");
+    $("coverNama").focus();
+    return;
+  }
+  masukAplikasi(nama, false);
+});
+
+$("btnBukaAdminCover").addEventListener("click", () => {
+  const nama = $("coverNama").value.trim();
+  masukAplikasi(nama, true);
+});
+
+function kembaliKeCover() {
+  adminUnlocked = false;
+  $("adminDataWrap").classList.add("hidden");
+  $("adminLockCard").classList.remove("hidden");
+  $("app-screen").style.display = "none";
+  $("cover-screen").style.display = "flex";
+  $("coverNama").value = currentGuru;
+  toggleClearButton();
+}
+
+function pindahTab(tab) {
+  const isAdmin = tab === "admin";
+  $("panelInput").classList.toggle("hidden", isAdmin);
+  $("panelAdmin").classList.toggle("hidden", !isAdmin);
+  $("tabInputBtn").classList.toggle("active", !isAdmin);
+  $("tabAdminBtn").classList.toggle("active", isAdmin);
+  if (isAdmin && adminUnlocked) render();
+}
+
+function bukaAdmin() {
+  const pass = $("adminPassInput").value;
+  if (pass !== ADMIN_PASS) {
+    $("adminPesan").textContent = "Password admin salah.";
+    return;
+  }
+  adminUnlocked = true;
+  $("adminPassInput").value = "";
+  $("adminPesan").textContent = "";
+  $("adminLockCard").classList.add("hidden");
+  $("adminDataWrap").classList.remove("hidden");
+  render();
+}
+
+function kunciAdmin() {
+  adminUnlocked = false;
+  $("adminDataWrap").classList.add("hidden");
+  $("adminLockCard").classList.remove("hidden");
 }
 
 function resetForm() {
   $("form").reset();
   $("editId").value = "";
   $("tanggal").value = new Date().toLocaleDateString("en-CA");
+  if (currentGuru) $("guru").value = currentGuru;
 }
 
 $("form").addEventListener("submit", function(e) {
@@ -366,46 +685,43 @@ $("form").addEventListener("submit", function(e) {
   };
 
   const index = records.findIndex(r => r.id === item.id);
-
-  if(index >= 0) {
+  if (index >= 0) {
+    if (!adminUnlocked) {
+      alert("Hanya Admin yang dapat mengubah data rekap yang sudah tersimpan.");
+      return;
+    }
     records[index] = item;
   } else {
     records.unshift(item);
   }
 
   save();
-  render();
+  if (adminUnlocked) render();
   resetForm();
   $("pesan").textContent = "Rekapan berhasil disimpan.";
 });
 
 function editItem(id) {
+  if (!adminUnlocked) return alert("Akses ditolak. Buka Tab Admin dengan password.");
   const r = records.find(x => x.id === id);
-  if(!r) return;
-
-  Object.keys(r).forEach(k => {
-    if($(k)) $(k).value = r[k];
-  });
-
+  if (!r) return;
+  Object.keys(r).forEach(k => { if ($(k)) $(k).value = r[k]; });
   $("editId").value = r.id;
-  window.scrollTo({top:0,behavior:"smooth"});
+  pindahTab("input");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function deleteItem(id) {
-  if(!confirm("Hapus rekapan ini?")) return;
+  if (!adminUnlocked) return alert("Akses ditolak. Buka Tab Admin dengan password.");
+  if (!confirm("Hapus rekapan ini?")) return;
   records = records.filter(r => r.id !== id);
   save();
   render();
 }
 
-function esc(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  })[c]);
-}
-
 function render() {
+  if (!adminUnlocked) return;
+
   const fg = $("filterGuru").value.toLowerCase();
   const fk = $("filterKelas").value.toLowerCase();
   const fm = $("filterMapel").value.toLowerCase();
@@ -419,10 +735,8 @@ function render() {
   );
 
   $("total").textContent = records.length;
-  $("selesai").textContent =
-    records.filter(r => r.status === "Selesai").length;
-  $("belum").textContent =
-    records.filter(r => r.status === "Tidak Selesai").length;
+  $("selesai").textContent = records.filter(r => r.status === "Selesai").length;
+  $("belum").textContent = records.filter(r => r.status === "Tidak Selesai").length;
 
   $("dataTabel").innerHTML = filtered.map(r => `
     <tr>
@@ -443,7 +757,6 @@ function render() {
   `).join("");
 
   const incomplete = records.filter(r => r.status === "Tidak Selesai");
-
   $("tabelBelum").innerHTML = incomplete.map(r => `
     <tr>
       <td>${esc(r.tanggal)}</td>
@@ -457,7 +770,7 @@ function render() {
 }
 
 function downloadFile(filename, content, type) {
-  const blob = new Blob([content], {type});
+  const blob = new Blob([content], { type });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -467,54 +780,36 @@ function downloadFile(filename, content, type) {
 }
 
 function exportJSON() {
-  downloadFile("cadangan-rekap.json",
-    JSON.stringify(records,null,2),
-    "application/json");
+  if (!adminUnlocked) return;
+  downloadFile("cadangan-rekap.json", JSON.stringify(records, null, 2), "application/json");
 }
 
 function exportCSV() {
-  const cols = [
-    "tanggal","guru","kelas","mapel","jam","bab",
-    "materi","status","alasan","sisa","tindak","catatan"
-  ];
-
+  if (!adminUnlocked) return;
+  const cols = ["tanggal","guru","kelas","mapel","jam","bab","materi","status","alasan","sisa","tindak","catatan"];
   const csv = [
     cols.join(";"),
-    ...records.map(r => cols.map(k =>
-      '"' + String(r[k] ?? "").replace(/"/g,'""') + '"'
-    ).join(";"))
+    ...records.map(r => cols.map(k => '"' + String(r[k] ?? "").replace(/"/g,'""') + '"').join(";"))
   ].join("\r\n");
-
-  downloadFile("rekap-materi.csv",
-    "\uFEFF" + csv,
-    "text/csv;charset=utf-8");
+  downloadFile("rekap-materi.csv", "\uFEFF" + csv, "text/csv;charset=utf-8");
 }
 
 function importJSON() {
+  if (!adminUnlocked) return;
   const file = $("importFile").files[0];
-  if(!file) {
-    alert("Pilih file cadangan JSON terlebih dahulu.");
-    return;
-  }
-
+  if (!file) return alert("Pilih file cadangan JSON terlebih dahulu.");
   const reader = new FileReader();
-
   reader.onload = function() {
     try {
       const imported = JSON.parse(reader.result);
-      if(!Array.isArray(imported)) throw new Error();
-
-      if(!confirm("Data cadangan akan ditambahkan ke data yang ada. Lanjutkan?"))
-        return;
-
+      if (!Array.isArray(imported)) throw new Error();
+      if (!confirm("Data cadangan akan ditambahkan ke data yang ada. Lanjutkan?")) return;
       const ids = new Set(records.map(r => r.id));
-
       imported.forEach(r => {
-        if(!r.id || ids.has(r.id)) r.id = String(Date.now()) + Math.random();
+        if (!r.id || ids.has(r.id)) r.id = String(Date.now()) + Math.random();
         records.push(r);
         ids.add(r.id);
       });
-
       save();
       render();
       alert("Data berhasil dipulihkan.");
@@ -522,29 +817,23 @@ function importJSON() {
       alert("File JSON tidak valid.");
     }
   };
-
   reader.readAsText(file);
 }
 
 function hapusSemua() {
-  if(!confirm("PERINGATAN! Hapus semua data rekap di perangkat ini?"))
-    return;
-
-  if(!confirm("Pastikan sudah mencadangkan data. Yakin hapus seluruh data?"))
-    return;
-
+  if (!adminUnlocked) return;
+  if (!confirm("PERINGATAN! Hapus semua data rekap di perangkat ini?")) return;
+  if (!confirm("Pastikan sudah mencadangkan data. Yakin hapus seluruh data?")) return;
   records = [];
   save();
   render();
 }
 
-render();
+renderGuruOptions();
 
-// PWA Service Worker
-if("serviceWorker" in navigator) {
+if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(err => console.log("SW gagal:",err));
+    navigator.serviceWorker.register("./sw.js").catch(err => console.log("SW gagal:", err));
   });
 }
 </script>
