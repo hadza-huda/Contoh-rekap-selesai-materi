@@ -188,12 +188,12 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   margin-top: 10px;
 }
 .btn-admin-cover {
   margin: 0;
-  padding: 7px 14px;
+  padding: 7px 12px;
   border-radius: 999px;
   background: var(--green);
   color: #fff;
@@ -201,7 +201,7 @@ body {
 }
 .btn-share-cover {
   margin: 0;
-  padding: 7px 14px;
+  padding: 7px 12px;
   border-radius: 999px;
   background: #e2e8f0;
   color: #0f172a;
@@ -209,10 +209,64 @@ body {
 }
 .btn-install-cover {
   margin: 0;
-  padding: 7px 14px;
+  padding: 7px 12px;
   border-radius: 999px;
   background: var(--gold);
   color: #17230e;
+  font-size: 12px;
+}
+
+/* ===== SHARE BAGIAN BAWAH HALAMAN UTAMA ===== */
+.cover-footer-share {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(20, 83, 45, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.share-footer-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+.btn-share-main {
+  flex: 1;
+  margin: 0;
+  padding: 10px 10px;
+  border-radius: 10px;
+  background: var(--green);
+  color: #fff;
+  font-size: 12px;
+}
+.btn-install-footer {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #17230e;
+  font-size: 12px;
+}
+.btn-share-wa {
+  flex: 1;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 12.5px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+.btn-share-copy {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  color: #0f172a;
   font-size: 12px;
 }
 .sync-status {
@@ -438,8 +492,25 @@ footer {
       <div class="cover-actions">
         <button type="button" id="btnBukaAdminCover" class="btn-admin-cover">🔒 Tab Admin</button>
         <button type="button" class="btn-share-cover" onclick="bagikanAplikasi()">📤 Share Aplikasi</button>
-        <button type="button" id="btnInstallCover" class="btn-install-cover hidden" onclick="installPWA()">📲 Install HP</button>
+        <button type="button" id="btnInstallCover" class="btn-install-cover" onclick="installPWA()">📲 Install HP</button>
       </div>
+
+      <div class="cover-footer-share">
+        <div class="share-footer-row">
+          <button type="button" class="btn-share-main" onclick="bagikanAplikasi()">📤 Share (WA / Bluetooth / Lainnya)</button>
+          <button type="button" id="btnInstallFooter" class="btn-install-footer" onclick="installPWA()">📲 Install</button>
+        </div>
+        <div class="share-footer-row">
+          <a
+            class="btn-share-wa"
+            href="https://wa.me/?text=Contoh%20Rekap%20Penyelesaian%20Materi%20%E2%80%94%20Ma%27had%20Al-Islam%20Darussalam%0Ahttps%3A%2F%2Fhadza-huda.github.io%2FContoh-rekap-selesai-materi%2F"
+            target="_blank"
+            rel="noopener noreferrer"
+          >💬 WhatsApp</a>
+          <button type="button" class="btn-share-copy" onclick="salinLinkAplikasi()">📋 Salin Link</button>
+        </div>
+      </div>
+
       <div id="syncStatus" class="sync-status">Sinkronisasi: siap (cache lokal)</div>
     </div>
   </div>
@@ -463,7 +534,7 @@ footer {
         rel="noopener noreferrer"
       >📍 Google Maps</a>
       <button type="button" class="secondary" onclick="bagikanAplikasi()">📤 Share Aplikasi</button>
-      <button type="button" id="btnInstallApp" class="gold hidden" onclick="installPWA()">📲 Install HP</button>
+      <button type="button" id="btnInstallApp" class="gold" onclick="installPWA()">📲 Install HP</button>
       <button type="button" class="secondary" onclick="kembaliKeCover()">Ganti Nama / Halaman Utama</button>
     </div>
   </header>
@@ -674,7 +745,7 @@ const SHEET_ID = "1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU";
 const SHEET_GID = "1731528289";
 
 // Isi dengan URL Web App Google Apps Script dari Google Sheet di atas agar sinkronisasi otomatis aktif
-const GAS_URL = "ISI_URL_WEB_APP_APPS_SCRIPT_ANDA";
+const GAS_URL = "https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit?gid=1731528289#gid=1731528289";
 
 const KEY = "rekapDarussalamPWA";
 const KEY_GURU = "rekapDarussalamGuruList";
@@ -752,30 +823,44 @@ async function bagikanAplikasi() {
     try {
       await navigator.share(shareData);
       return;
-    } catch (e) {}
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
   }
+  window.open(
+    `https://wa.me/?text=${encodeURIComponent(shareData.text + "\n" + shareData.url)}`,
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+
+async function salinLinkAplikasi() {
+  const teks = `${APP_NAME}\n${APP_URL}`;
   if (navigator.clipboard) {
-    await navigator.clipboard.writeText(`${APP_NAME}\n${APP_URL}`);
-    alert(`Nama aplikasi (${APP_NAME}) dan tautan berhasil disalin.`);
+    await navigator.clipboard.writeText(teks);
+    alert("Nama aplikasi dan link berhasil disalin.");
   } else {
-    alert(`${APP_NAME}\n${APP_URL}`);
+    alert(teks);
   }
 }
 
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
-  $("btnInstallCover").classList.remove("hidden");
-  $("btnInstallApp").classList.remove("hidden");
 });
 
 async function installPWA() {
-  if (!deferredInstallPrompt) return;
-  deferredInstallPrompt.prompt();
-  await deferredInstallPrompt.userChoice;
-  deferredInstallPrompt = null;
-  $("btnInstallCover").classList.add("hidden");
-  $("btnInstallApp").classList.add("hidden");
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    return;
+  }
+  alert(
+    "Untuk menginstal " + APP_NAME + " di HP:\n" +
+    "• Android (Chrome): ketuk menu titik tiga (⋮) lalu pilih 'Instal aplikasi' atau 'Tambahkan ke layar utama'.\n" +
+    "• iPhone (Safari): ketuk Share lalu pilih 'Tambah ke Layar Utama'."
+  );
 }
 
 async function fetchWithTimeout(url, ms = 6000) {
