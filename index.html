@@ -135,7 +135,8 @@ tr:last-child td{border-bottom:0}
 const KEY='darussalam_rekap_materi_v1';
 const API_KEY='darussalam_rekap_materi_api_url';
 let data=load();
-let apiUrl=localStorage.getItem(API_KEY)||'';
+let apiUrl=localStorage.getItem(API_KEY)||'https://script.google.com/macros/s/AKfycbxyss2nUHlVPItPQNPHyu5VcH8U4DY0qQDb2htjwgMc-2ymsb49iBdiHJrXSDlUGZX8/exec';
+if(apiUrl) localStorage.setItem(API_KEY,apiUrl);
 let syncing=false;
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
 function setStatus(message,isError=false){
