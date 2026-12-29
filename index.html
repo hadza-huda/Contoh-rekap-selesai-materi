@@ -707,10 +707,12 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbxyss2nUHlVPItPQNPHyu5V
 
 const KEY = "rekapDarussalamPWA";
 const KEY_GURU = "rekapDarussalamGuruList";
+const KEY_PENDING = "rekapDarussalamPending";
 const ADMIN_PASS = "12345";
 
 let records = [];
 let guruList = [];
+let pendingQueue = [];
 let adminUnlocked = false;
 let currentGuru = "";
 let deferredInstallPrompt = null;
@@ -725,22 +727,31 @@ try {
   if (!Array.isArray(guruList)) guruList = [];
 } catch(e) { guruList = []; }
 
+try {
+  pendingQueue = JSON.parse(localStorage.getItem(KEY_PENDING) || "[]");
+  if (!Array.isArray(pendingQueue)) pendingQueue = [];
+} catch(e) { pendingQueue = []; }
+
 const $ = id => document.getElementById(id);
 $("tanggal").value = new Date().toLocaleDateString("en-CA");
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+    "&": "&",
+    "<": "<",
+    ">": ">",
+    '"': """,
+    "'": "'"
   }[c]));
 }
 
 function saveCache() {
   localStorage.setItem(KEY, JSON.stringify(records));
   localStorage.setItem(KEY_GURU, JSON.stringify(guruList));
+}
+
+function savePending() {
+  localStorage.setItem(KEY_PENDING, JSON.stringify(pendingQueue));
 }
 
 function hasGas() {
@@ -811,6 +822,42 @@ async function fetchWithTimeout(url, ms = 6000) {
   }
 }
 
+async function postToSheet(payload) {
+  if (!hasGas()) return false;
+  try {
+    await fetch(GAS_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ ...payload, sheetId: SHEET_ID, gid: SHEET_GID })
+    });
+    return true;
+  } catch (err) {
+    console.warn("Gagal kirim ke Sheet:", err);
+    return false;
+  }
+}
+
+async function pushPendingToSheet() {
+  if (!hasGas() || !pendingQueue.length) return;
+  const remaining = [];
+  for (const payload of pendingQueue) {
+    const ok = await postToSheet(payload);
+    if (!ok) remaining.push(payload);
+  }
+  pendingQueue = remaining;
+  savePending();
+}
+
+async function sendOrQueue(payload) {
+  const ok = await postToSheet(payload);
+  if (!ok) {
+    pendingQueue.push(payload);
+    savePending();
+  }
+  return ok;
+}
+
 async function syncFromSheet() {
   if (!hasGas()) {
     $("syncStatus").textContent = `Cache lokal aktif (Sheet ${SHEET_GID})`;
@@ -819,6 +866,7 @@ async function syncFromSheet() {
   }
   try {
     $("syncStatus").textContent = "Sinkronisasi Google Sheet...";
+    await pushPendingToSheet();
     const [resRec, resGuru] = await Promise.all([
       fetchWithTimeout(`${GAS_URL}?action=list&gid=${SHEET_GID}`),
       fetchWithTimeout(`${GAS_URL}?action=guru&gid=${SHEET_GID}`)
@@ -849,25 +897,13 @@ async function syncFromSheet() {
     saveCache();
     renderGuruOptions();
     if (adminUnlocked) render();
-    $("syncStatus").textContent = "Terhubung ke Google Sheet";
+    $("syncStatus").textContent = pendingQueue.length
+      ? `Antrean kirim: ${pendingQueue.length} data`
+      : "Terhubung ke Google Sheet";
   } catch (err) {
     $("syncStatus").textContent = "Gagal sync / waktu habis — cache lokal aktif";
   }
   syncClearBtn();
-}
-
-async function postToSheet(payload) {
-  if (!hasGas()) return;
-  try {
-    await fetch(GAS_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ ...payload, sheetId: SHEET_ID, gid: SHEET_GID })
-    });
-  } catch (err) {
-    console.warn("Gagal kirim ke Sheet:", err);
-  }
 }
 
 function renderGuruOptions() {
@@ -920,7 +956,7 @@ $("btnMasukAplikasi").addEventListener("click", async () => {
     guruList.unshift(nama);
     saveCache();
     renderGuruOptions();
-    await postToSheet({ action: "saveGuru", nama });
+    await sendOrQueue({ action: "saveGuru", nama });
   }
   bukaAppScreen(nama, false);
 });
@@ -998,7 +1034,7 @@ $("form").addEventListener("submit", async function(e) {
 
   if (item.guru && !guruList.some(n => String(n).toLowerCase() === item.guru.toLowerCase())) {
     guruList.unshift(item.guru);
-    await postToSheet({ action: "saveGuru", nama: item.guru });
+    await sendOrQueue({ action: "saveGuru", nama: item.guru });
   }
 
   const index = records.findIndex(r => r.id === item.id);
@@ -1014,10 +1050,12 @@ $("form").addEventListener("submit", async function(e) {
 
   saveCache();
   renderGuruOptions();
-  await postToSheet({ action: "upsert", record: item });
+  const sent = await sendOrQueue({ action: "upsert", record: item });
   if (adminUnlocked) render();
   resetForm();
-  $("pesan").textContent = "Rekapan berhasil disimpan.";
+  $("pesan").textContent = sent
+    ? "Rekapan tersimpan & dikirim ke Google Sheet."
+    : "Rekapan tersimpan di lokal (antrean kirim ke Sheet saat online).";
 });
 
 function editItem(id) {
@@ -1035,7 +1073,7 @@ async function deleteItem(id) {
   if (!confirm("Hapus rekapan ini?")) return;
   records = records.filter(r => r.id !== id);
   saveCache();
-  await postToSheet({ action: "delete", id });
+  await sendOrQueue({ action: "delete", id });
   render();
 }
 
@@ -1129,7 +1167,7 @@ async function importJSON() {
         if (!r.id || ids.has(String(r.id))) r.id = String(Date.now()) + Math.random();
         records.push(r);
         ids.add(String(r.id));
-        await postToSheet({ action: "upsert", record: r });
+        await sendOrQueue({ action: "upsert", record: r });
       }
       saveCache();
       render();
@@ -1147,7 +1185,7 @@ async function hapusSemua() {
   if (!confirm("Pastikan sudah mencadangkan data. Yakin hapus seluruh data?")) return;
   records = [];
   saveCache();
-  await postToSheet({ action: "clearAll" });
+  await sendOrQueue({ action: "clearAll" });
   render();
 }
 
