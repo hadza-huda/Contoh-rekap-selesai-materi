@@ -454,7 +454,7 @@
       <button type="button" class="btn-choice btn-copy" id="btnCopyLink">📋 Salin Link</button>
     </div>
 
-    <div class="landing-status" id="landingStatus">Sinkronisasi daftar nama & kode Ust/ah siap…</div>
+    <div class="landing-status" id="landingStatus">Sinkronisasi data sheet siap…</div>
   </div>
 </section>
 
@@ -479,7 +479,7 @@
     </div>
 
     <section class="panel" id="inputPanel">
-      <p class="intro">Isi laporan setelah KBM. Anda bisa mengetik 2–3 huruf <b>Nama Guru</b> (kolom B) atau mengisi langsung dari tab <b>Kode</b> (kolom C) pada sheet <b>Nama Ust/ah</b>.</p>
+      <p class="intro">Isi laporan setelah KBM. Pilihan <b>Nama</b> & <b>Kode</b> dari sheet <b>Nama Ust/ah</b>, sedangkan <b>Pelajaran</b>, <b>Kelas</b>, dan <b>Jam Pelajaran</b> dari sheet <b>pelajaran dan kelas</b>.</p>
       <form id="materiForm" autocomplete="off">
         <div class="grid">
           <div class="field">
@@ -505,18 +505,31 @@
             </div>
             <span class="hint" id="guruHint">Memuat data nama (kolom B) & kode (kolom C) dari sheet Nama Ust/ah…</span>
           </div>
+
           <div class="field">
             <label for="kelas">Kelas / Jenjang *</label>
-            <input id="kelas" name="kelasJenjang" type="text" placeholder="Contoh: Kelas 7 / Tsanawiyah" required>
+            <select id="kelas" name="kelasJenjang" required>
+              <option value="">Pilih kelas / jenjang</option>
+            </select>
+            <span class="hint" id="kelasHint">Memuat daftar kelas dari sheet "pelajaran dan kelas"…</span>
           </div>
+
           <div class="field">
             <label for="mapel">Mata Pelajaran *</label>
-            <input id="mapel" name="mataPelajaran" type="text" placeholder="Nama mata pelajaran" required>
+            <select id="mapel" name="mataPelajaran" required>
+              <option value="">Pilih mata pelajaran</option>
+            </select>
+            <span class="hint" id="mapelHint">Memuat daftar pelajaran dari sheet "pelajaran dan kelas"…</span>
           </div>
+
           <div class="field">
             <label for="jam">Jam Pelajaran *</label>
-            <input id="jam" name="jamPelajaran" type="text" placeholder="Contoh: Jam ke-1 atau 07.30–08.10" required>
+            <select id="jam" name="jamPelajaran" required>
+              <option value="">Pilih jam pelajaran</option>
+            </select>
+            <span class="hint" id="jamHint">Memuat daftar jam pelajaran dari sheet "pelajaran dan kelas"…</span>
           </div>
+
           <div class="field">
             <label for="statusMateri">Status Materi *</label>
             <select id="statusMateri" name="status" required>
@@ -525,6 +538,7 @@
               <option value="Tidak Selesai">Tidak Selesai</option>
             </select>
           </div>
+
           <div class="field wide">
             <label for="materi">Bab / Materi yang Diajarkan *</label>
             <textarea id="materi" name="babMateri" placeholder="Tuliskan bab atau materi yang diajarkan" required></textarea>
@@ -556,8 +570,8 @@
 
     <section class="panel hidden" id="sheetPanel">
       <h2 style="font-size:19px;margin-top:0">Rekapan Materi Ajar</h2>
-      <p class="intro">Rekapan lengkap, ringkasan, dan daftar <b>Nama Ust/ah</b> (kolom B: Nama, kolom C: Kode) tersimpan di Google Spreadsheet.</p>
-      <p><a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka tab Input Materi, Rekapan Semua, Ringkasan, dan Nama Ust/ah di Google Sheets ↗</a></p>
+      <p class="intro">Rekapan lengkap, ringkasan, <b>Nama Ust/ah</b>, dan <b>pelajaran dan kelas</b> tersimpan di Google Spreadsheet.</p>
+      <p><a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka tab Input Materi, Rekapan Semua, Ringkasan, Nama Ust/ah, dan pelajaran dan kelas di Google Sheets ↗</a></p>
     </section>
   </main>
 
@@ -568,6 +582,7 @@
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxyss2nUHlVPItPQNPHyu5VcH8U4DY0qQDb2htjwgMc-2ymsb49iBdiHJrXSDlUGZX8/exec';
   const SHEET_ID = '1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU';
   const NAMA_SHEET_NAME = 'Nama Ust/ah';
+  const MAPEL_KELAS_SHEET_NAME = 'pelajaran dan kelas';
 
   const landingScreen = document.getElementById('landingScreen');
   const appScreen = document.getElementById('appScreen');
@@ -584,6 +599,14 @@
   const guruSuggestions = document.getElementById('guruSuggestions');
   const kodeSuggestions = document.getElementById('kodeSuggestions');
   const guruHint = document.getElementById('guruHint');
+
+  const kelasSelect = document.getElementById('kelas');
+  const mapelSelect = document.getElementById('mapel');
+  const jamSelect = document.getElementById('jam');
+  const kelasHint = document.getElementById('kelasHint');
+  const mapelHint = document.getElementById('mapelHint');
+  const jamHint = document.getElementById('jamHint');
+
   const statusSelect = document.getElementById('statusMateri');
   const alasanWrap = document.getElementById('alasanWrap');
   const belumWrap = document.getElementById('belumWrap');
@@ -591,7 +614,6 @@
   const msg = document.getElementById('message');
   const submitBtn = document.getElementById('submitBtn');
 
-  // Array of { nama, kode }
   let dataUst = [];
   let deferredPrompt = null;
 
@@ -664,7 +686,7 @@
   }
   document.getElementById('btnCopyLink').addEventListener('click', copyAppLink);
 
-  // ===== PARSE CSV (KOLOM B = NAMA, KOLOM C = KODE) =====
+  // ===== PARSE CSV =====
   function parseCSVRows(text) {
     const rows = [];
     const lines = text.split(/\r?\n/);
@@ -690,6 +712,28 @@
     return rows;
   }
 
+  function populateSelect(selectEl, values, placeholderText) {
+    const currentVal = selectEl.value;
+    selectEl.innerHTML = '';
+    const opt0 = document.createElement('option');
+    opt0.value = '';
+    opt0.textContent = placeholderText;
+    selectEl.appendChild(opt0);
+
+    const uniqueVals = [...new Set(values.map(v => v.trim()).filter(Boolean))];
+    uniqueVals.forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selectEl.appendChild(opt);
+    });
+
+    if (currentVal && uniqueVals.includes(currentVal)) {
+      selectEl.value = currentVal;
+    }
+  }
+
+  // ===== MUAT NAMA & KODE (SHEET "Nama Ust/ah": B = Nama, C = Kode) =====
   async function loadNamaDanKode() {
     try {
       const cached = localStorage.getItem('darussalam_ust_bc_v1');
@@ -708,19 +752,17 @@
 
       const list = [];
       for (const cols of rows) {
-        const nama = (cols[1] || '').trim(); // Kolom B
-        const kode = (cols[2] || '').trim(); // Kolom C
+        const nama = (cols[1] || '').trim();
+        const kode = (cols[2] || '').trim();
         if (!nama && !kode) continue;
-        const lowNama = nama.toLowerCase();
-        const lowKode = kode.toLowerCase();
-        if (lowNama === 'nama' && lowKode === 'kode') continue;
+        if (nama.toLowerCase() === 'nama' && kode.toLowerCase() === 'kode') continue;
         if (nama) list.push({ nama, kode });
       }
 
       if (list.length > 0) {
         dataUst = list;
         localStorage.setItem('darussalam_ust_bc_v1', JSON.stringify(dataUst));
-        guruHint.textContent = `Tersedia ${dataUst.length} data (Nama kolom B & Kode kolom C) dari "${NAMA_SHEET_NAME}".`;
+        guruHint.textContent = `Tersedia ${dataUst.length} Ust/ah dari "${NAMA_SHEET_NAME}".`;
         landingStatus.textContent = `Sinkronisasi: ${dataUst.length} Ust/ah siap.`;
         return;
       }
@@ -728,11 +770,70 @@
 
     if (dataUst.length > 0) {
       guruHint.textContent = `Menggunakan cache (${dataUst.length} data).`;
-      landingStatus.textContent = `Sinkronisasi: cache lokal (${dataUst.length} data).`;
     } else {
-      guruHint.textContent = `Pastikan sheet "${NAMA_SHEET_NAME}" memiliki Nama di kolom B dan Kode di kolom C.`;
-      landingStatus.textContent = `Sheet "${NAMA_SHEET_NAME}" belum terbaca.`;
+      guruHint.textContent = `Pastikan sheet "${NAMA_SHEET_NAME}" memiliki Nama (B) & Kode (C).`;
     }
+  }
+
+  // ===== MUAT PELAJARAN, KELAS, JAM (SHEET "pelajaran dan kelas": A, B, C) =====
+  async function loadPelajaranKelasJam() {
+    try {
+      const cached = localStorage.getItem('darussalam_pkj_v1');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed) {
+          populateSelect(mapelSelect, parsed.pelajaran || [], 'Pilih mata pelajaran');
+          populateSelect(kelasSelect, parsed.kelas || [], 'Pilih kelas / jenjang');
+          populateSelect(jamSelect, parsed.jam || [], 'Pilih jam pelajaran');
+        }
+      }
+    } catch (_) {}
+
+    try {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(MAPEL_KELAS_SHEET_NAME)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const csv = await res.text();
+      const rows = parseCSVRows(csv);
+
+      const pelajaran = [];
+      const kelas = [];
+      const jam = [];
+
+      rows.forEach((cols, idx) => {
+        const a = (cols[0] || '').trim();
+        const b = (cols[1] || '').trim();
+        const c = (cols[2] || '').trim();
+
+        const isHeader = idx === 0 || (
+          a.toLowerCase() === 'pelajaran' &&
+          b.toLowerCase() === 'kelas' &&
+          c.toLowerCase().includes('jam')
+        );
+        if (isHeader) return;
+
+        if (a) pelajaran.push(a);
+        if (b) kelas.push(b);
+        if (c) jam.push(c);
+      });
+
+      if (pelajaran.length || kelas.length || jam.length) {
+        const payload = { pelajaran, kelas, jam };
+        localStorage.setItem('darussalam_pkj_v1', JSON.stringify(payload));
+        populateSelect(mapelSelect, pelajaran, 'Pilih mata pelajaran');
+        populateSelect(kelasSelect, kelas, 'Pilih kelas / jenjang');
+        populateSelect(jamSelect, jam, 'Pilih jam pelajaran');
+
+        mapelHint.textContent = `${[...new Set(pelajaran)].length} pelajaran dari sheet "${MAPEL_KELAS_SHEET_NAME}".`;
+        kelasHint.textContent = `${[...new Set(kelas)].length} kelas dari sheet "${MAPEL_KELAS_SHEET_NAME}".`;
+        jamHint.textContent = `${[...new Set(jam)].length} jam pelajaran dari sheet "${MAPEL_KELAS_SHEET_NAME}".`;
+        return;
+      }
+    } catch (_) {}
+
+    mapelHint.textContent = `Periksa akses sheet "${MAPEL_KELAS_SHEET_NAME}" (kolom A).`;
+    kelasHint.textContent = `Periksa akses sheet "${MAPEL_KELAS_SHEET_NAME}" (kolom B).`;
+    jamHint.textContent = `Periksa akses sheet "${MAPEL_KELAS_SHEET_NAME}" (kolom C).`;
   }
 
   // ===== SINKRONISASI NAMA <-> KODE =====
@@ -917,7 +1018,6 @@
     e.preventDefault();
     if (!form.reportValidity()) return;
 
-    // Jika pengguna hanya mengisi Kode, isi otomatis Nama Guru dari lookup bila ada
     let namaFinal = form.elements.namaGuru.value.trim();
     const kodeFinal = form.elements.kodeGuru.value.trim();
     if (!namaFinal && kodeFinal) {
@@ -961,6 +1061,7 @@
   });
 
   loadNamaDanKode();
+  loadPelajaranKelasJam();
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW gagal:', err)));
