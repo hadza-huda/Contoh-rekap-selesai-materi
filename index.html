@@ -4,116 +4,832 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14532d">
-  <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al-Islam Darussalam">
+  <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darussalam Pengkok, Kedawung, Sragen">
   <link rel="manifest" href="manifest.json">
-  <title>Rekap Materi Ajar | Darussalam</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Rekap Materi Ajar | Ma'had Al Islam Darussalam</title>
   <style>
-    :root{--green:#14532d;--green2:#166534;--bg:#f3f6f3;--line:#dce5dc;--muted:#647067}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#17231a}
-    header{background:linear-gradient(135deg,#14532d,#238044);color:white;padding:24px 18px 28px}
-    .head{max-width:820px;margin:auto} .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
-    h1{font-size:clamp(22px,5vw,30px);margin:7px 0 5px} header p{margin:0;opacity:.9;font-size:14px}
-    main{max-width:820px;margin:-13px auto 40px;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px #173b1c0c}
-    .tabs{display:flex;gap:8px;margin-bottom:16px}.tab{border:1px solid var(--line);background:#fff;color:var(--green);padding:10px 14px;border-radius:10px;font-weight:650;cursor:pointer}.tab.active{background:var(--green);color:white;border-color:var(--green)}
-    .intro{font-size:14px;color:var(--muted);margin:0 0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.wide{grid-column:1/-1}label{font-size:13px;font-weight:650}input,select,textarea{width:100%;border:1px solid #cbd5cc;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff;color:#17231a;min-height:46px}textarea{min-height:88px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #16a34a22;border-color:#238044}.hint{font-size:12px;color:var(--muted)}
-    .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}.submit{border:0;background:var(--green);color:white;font-weight:700;padding:13px 20px;border-radius:10px;cursor:pointer;min-height:48px}.submit:disabled{opacity:.6;cursor:wait}.reset{border:1px solid var(--line);background:white;padding:12px 16px;border-radius:10px;cursor:pointer}.status{margin-top:14px;padding:12px;border-radius:10px;font-size:14px;display:none}.status.show{display:block}.status.info{background:#eff6ff;color:#1e40af}.status.ok{background:#ecfdf3;color:#166534}.status.err{background:#fef2f2;color:#991b1b}
-    .linkbox{margin-top:16px;padding:14px;background:#f7faf7;border:1px solid var(--line);border-radius:12px;font-size:14px}.linkbox a{color:var(--green2);font-weight:650}.hidden{display:none}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
-    @media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:16px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:10px 7px}}
+    :root {
+      --green: #14532d;
+      --green2: #166534;
+      --green-soft: #ecfdf3;
+      --gold: #b45309;
+      --bg: #f3f6f3;
+      --line: #dce5dc;
+      --muted: #647067;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #17231a;
+      background: var(--bg);
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    /* ===== HALAMAN UTAMA (LANDING) ===== */
+    .landing-screen {
+      min-height: 100vh;
+      width: 100%;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(20,83,45,0.18) 100%),
+        url('DEPAN DS.jpg') center center / cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .landing-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 26px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+    .landing-logo {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      margin: 0 auto 14px;
+      display: block;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.12));
+    }
+    .landing-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .landing-subtitle {
+      margin: 6px 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.02em;
+    }
+    .landing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #ecfdf3;
+      border: 1px solid #ccebd8;
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 650;
+      margin-bottom: 18px;
+      text-decoration: none;
+    }
+    .btn-bismillah {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #1e293b;
+      background: #b9d1fb;
+      color: #0f172a;
+      font-size: 16px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .landing-note {
+      font-size: 12.5px;
+      color: #475569;
+      margin: 0 0 12px;
+    }
+    .landing-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .btn-choice {
+      padding: 13px 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+    }
+    .btn-input {
+      background: #fef9c3;
+      border-color: #854d0e;
+      color: #1c1917;
+    }
+    .btn-rekap {
+      background: #f0fdf4;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    .landing-pills {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-pill {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-admin {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-install {
+      background: #ca9a24;
+      color: #fff;
+    }
+    .landing-divider {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 14px 0;
+    }
+    .btn-share-full {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 0;
+      background: #14532d;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      border: 0;
+    }
+    .btn-copy {
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .landing-status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* ===== HALAMAN APLIKASI (FORM & REKAP) ===== */
+    header {
+      background: linear-gradient(135deg, #14532d, #238044);
+      color: white;
+      padding: 18px 16px 26px;
+    }
+    .head {
+      max-width: 820px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .head-logo {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.92);
+      border-radius: 12px;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+    header h1 {
+      font-size: clamp(19px, 4.5vw, 26px);
+      margin: 4px 0 2px;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 13px;
+    }
+    .btn-back-home {
+      margin-left: auto;
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    main {
+      max-width: 820px;
+      margin: -13px auto 40px;
+      padding: 0 14px;
+    }
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px #173b1c0c;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--green);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+    .intro {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+    .wide { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 650; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #cbd5cc;
+      border-radius: 10px;
+      padding: 12px;
+      font: inherit;
+      font-size: 15px;
+      background: #fff;
+      color: #17231a;
+      min-height: 46px;
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid #16a34a22;
+      border-color: #238044;
+    }
+    .hint { font-size: 12px; color: var(--muted); }
+
+    /* ===== AUTOCOMPLETE DROPDOWN ===== */
+    .autocomplete-wrap { position: relative; }
+    .suggestions {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid #cbd5cc;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+      max-height: 210px;
+      overflow-y: auto;
+      z-index: 50;
+    }
+    .suggestion-item {
+      padding: 10px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .suggestion-item:last-child { border-bottom: 0; }
+    .suggestion-item:hover,
+    .suggestion-item.active {
+      background: #ecfdf3;
+      color: var(--green);
+      font-weight: 650;
+    }
+    .suggestion-empty {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .submit {
+      border: 0;
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+      padding: 13px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .submit:disabled { opacity: 0.6; cursor: wait; }
+    .reset {
+      border: 1px solid var(--line);
+      background: white;
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.info { background: #eff6ff; color: #1e40af; }
+    .status.ok { background: #ecfdf3; color: #166534; }
+    .status.err { background: #fef2f2; color: #991b1b; }
+    .linkbox {
+      margin-top: 16px;
+      padding: 14px;
+      background: #f7faf7;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 14px;
+    }
+    .linkbox a { color: var(--green2); font-weight: 650; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 18px;
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .panel { padding: 16px; }
+      .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+      .tab { padding: 10px 7px; }
+      .head { flex-wrap: wrap; }
+      .btn-back-home { margin-left: 0; }
+    }
   </style>
 </head>
 <body>
-<header><div class="head"><div class="eyebrow">Ma’had Al-Islam Darussalam</div><h1>Rekap Materi Ajar</h1><p>Form laporan pelaksanaan kegiatan belajar mengajar</p></div></header>
-<main>
-  <div class="tabs" role="tablist" aria-label="Navigasi aplikasi">
-    <button class="tab active" id="tabInput" type="button" role="tab" aria-selected="true">Input Materi</button>
-    <button class="tab" id="tabSheet" type="button" role="tab" aria-selected="false">Buka Rekapan</button>
+
+<!-- ==================== HALAMAN UTAMA ==================== -->
+<section id="landingScreen" class="landing-screen" aria-label="Halaman Utama">
+  <div class="landing-card">
+    <img src="LOGO.png" alt="Logo Ma'had Al Islam Darussalam" class="landing-logo">
+    <h1 class="landing-title">MA'HAD AL ISLAM<br>DARUSSALAM</h1>
+    <p class="landing-subtitle">Pengkok, Kedawung, Sragen</p>
+    <a class="landing-badge" href="https://maps.google.com/?q=Pengkok,+Kedawung,+Sragen" target="_blank" rel="noopener">📍 Aplikasi Rekap Materi Ajar</a>
+
+    <button type="button" class="btn-bismillah" id="btnStartApp">Bismillah</button>
+    <p class="landing-note">Pilih menu di bawah untuk mulai menggunakan aplikasi</p>
+
+    <div class="landing-grid-2">
+      <button type="button" class="btn-choice btn-input" id="btnGoInput">📝 INPUT MATERI</button>
+      <button type="button" class="btn-choice btn-rekap" id="btnGoRekap">📊 REKAPAN</button>
+    </div>
+
+    <div class="landing-pills">
+      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">🔒 Buka Sheets</a>
+      <button type="button" class="btn-pill btn-install" id="btnInstallApp">📲 Install Android</button>
+    </div>
+
+    <hr class="landing-divider">
+
+    <button type="button" class="btn-share-full" id="btnNativeShare">📤 Share (WA / Bluetooth / Lainnya)</button>
+    <div class="landing-grid-2" style="margin-bottom:0">
+      <button type="button" class="btn-choice btn-wa" id="btnShareWa">💬 WhatsApp</button>
+      <button type="button" class="btn-choice btn-copy" id="btnCopyLink">📋 Salin Link</button>
+    </div>
+
+    <div class="landing-status" id="landingStatus">Sinkronisasi daftar nama Ust/ah siap…</div>
   </div>
-  <section class="panel" id="inputPanel">
-    <p class="intro">Isi laporan setelah kegiatan belajar mengajar. Pastikan data sudah benar sebelum dikirim.</p>
-    <form id="materiForm">
-      <div class="grid">
-        <div class="field"><label for="tanggal">Tanggal KBM *</label><input id="tanggal" name="tanggal" type="date" required></div>
-        <div class="field"><label for="guru">Nama Guru *</label><input id="guru" name="namaGuru" type="text" placeholder="Nama lengkap guru" required></div>
-        <div class="field"><label for="kelas">Kelas / Jenjang *</label><input id="kelas" name="kelasJenjang" type="text" placeholder="Contoh: Kelas 7 / Tsanawiyah" required></div>
-        <div class="field"><label for="mapel">Mata Pelajaran *</label><input id="mapel" name="mataPelajaran" type="text" placeholder="Nama mata pelajaran" required></div>
-        <div class="field"><label for="jam">Jam Pelajaran *</label><input id="jam" name="jamPelajaran" type="text" placeholder="Contoh: Jam ke-1 atau 07.30–08.10" required></div>
-        <div class="field"><label for="statusMateri">Status Materi *</label><select id="statusMateri" name="status" required><option value="">Pilih status</option><option value="Selesai">Selesai</option><option value="Tidak Selesai">Tidak Selesai</option></select></div>
-        <div class="field wide"><label for="materi">Bab / Materi yang Diajarkan *</label><textarea id="materi" name="babMateri" placeholder="Tuliskan bab atau materi yang diajarkan" required></textarea></div>
-        <div class="field wide hidden" id="alasanWrap"><label for="alasan">Alasan Materi Tidak Selesai *</label><textarea id="alasan" name="alasan" placeholder="Jelaskan alasan materi belum selesai"></textarea></div>
-        <div class="field wide hidden" id="belumWrap"><label for="belum">Materi yang Belum Selesai</label><textarea id="belum" name="materiBelumSelesai" placeholder="Tuliskan bagian materi yang belum tersampaikan"></textarea></div>
-        <div class="field wide"><label for="tindakLanjut">Rencana Tindak Lanjut</label><textarea id="tindakLanjut" name="rencanaTindakLanjut" placeholder="Contoh: Dilanjutkan pada pertemuan berikutnya"></textarea></div>
+</section>
+
+<!-- ==================== HALAMAN FORM & REKAP ==================== -->
+<div id="appScreen" class="hidden">
+  <header>
+    <div class="head">
+      <img src="LOGO.png" alt="Logo" class="head-logo">
+      <div>
+        <div class="eyebrow">Ma'had Al Islam Darussalam · Pengkok, Kedawung, Sragen</div>
+        <h1>Rekap Materi Ajar</h1>
+        <p>Form laporan pelaksanaan kegiatan belajar mengajar</p>
       </div>
-      <div class="actions"><button class="submit" id="submitBtn" type="submit">Kirim Laporan</button><button class="reset" type="reset">Bersihkan Form</button></div>
-      <div id="message" class="status" role="status" aria-live="polite"></div>
-    </form>
-    <div class="linkbox">Database Google Sheets: <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar</a></div>
-  </section>
-  <section class="panel hidden" id="sheetPanel"><h2 style="font-size:19px;margin-top:0">Rekapan Materi Ajar</h2><p class="intro">Rekapan lengkap dan ringkasan tersimpan di Google Spreadsheet.</p><p><a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="blank" rel="noopener">Buka tab Input Materi, Rekapan Semua, dan Ringkasan di Google Sheets ↗</a></p></section>
-</main>
-<footer>Ma’had Al-Islam Darussalam · Aplikasi Rekap Materi Ajar</footer>
+      <button type="button" class="btn-back-home" id="btnBackHome">← Beranda</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist" aria-label="Navigasi aplikasi">
+      <button class="tab active" id="tabInput" type="button" role="tab" aria-selected="true">Input Materi</button>
+      <button class="tab" id="tabSheet" type="button" role="tab" aria-selected="false">Buka Rekapan</button>
+    </div>
+
+    <section class="panel" id="inputPanel">
+      <p class="intro">Isi laporan setelah kegiatan belajar mengajar. Ketik 2–3 huruf pada kolom Nama Guru untuk memunculkan saran nama dari sheet <b>Nama Ust/ah</b>.</p>
+      <form id="materiForm" autocomplete="off">
+        <div class="grid">
+          <div class="field">
+            <label for="tanggal">Tanggal KBM *</label>
+            <input id="tanggal" name="tanggal" type="date" required>
+          </div>
+          <div class="field">
+            <label for="guru">Nama Guru *</label>
+            <div class="autocomplete-wrap">
+              <input id="guru" name="namaGuru" type="text" placeholder="Ketik 2–3 huruf nama guru…" autocomplete="off" required>
+              <div id="guruSuggestions" class="suggestions hidden" role="listbox" aria-label="Saran Nama Guru"></div>
+            </div>
+            <span class="hint" id="guruHint">Memuat daftar nama dari sheet Nama Ust/ah…</span>
+          </div>
+          <div class="field">
+            <label for="kelas">Kelas / Jenjang *</label>
+            <input id="kelas" name="kelasJenjang" type="text" placeholder="Contoh: Kelas 7 / Tsanawiyah" required>
+          </div>
+          <div class="field">
+            <label for="mapel">Mata Pelajaran *</label>
+            <input id="mapel" name="mataPelajaran" type="text" placeholder="Nama mata pelajaran" required>
+          </div>
+          <div class="field">
+            <label for="jam">Jam Pelajaran *</label>
+            <input id="jam" name="jamPelajaran" type="text" placeholder="Contoh: Jam ke-1 atau 07.30–08.10" required>
+          </div>
+          <div class="field">
+            <label for="statusMateri">Status Materi *</label>
+            <select id="statusMateri" name="status" required>
+              <option value="">Pilih status</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Tidak Selesai">Tidak Selesai</option>
+            </select>
+          </div>
+          <div class="field wide">
+            <label for="materi">Bab / Materi yang Diajarkan *</label>
+            <textarea id="materi" name="babMateri" placeholder="Tuliskan bab atau materi yang diajarkan" required></textarea>
+          </div>
+          <div class="field wide hidden" id="alasanWrap">
+            <label for="alasan">Alasan Materi Tidak Selesai *</label>
+            <textarea id="alasan" name="alasan" placeholder="Jelaskan alasan materi belum selesai"></textarea>
+          </div>
+          <div class="field wide hidden" id="belumWrap">
+            <label for="belum">Materi yang Belum Selesai</label>
+            <textarea id="belum" name="materiBelumSelesai" placeholder="Tuliskan bagian materi yang belum tersampaikan"></textarea>
+          </div>
+          <div class="field wide">
+            <label for="tindakLanjut">Rencana Tindak Lanjut</label>
+            <textarea id="tindakLanjut" name="rencanaTindakLanjut" placeholder="Contoh: Dilanjutkan pada pertemuan berikutnya"></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="submit" id="submitBtn" type="submit">Kirim Laporan</button>
+          <button class="reset" type="reset">Bersihkan Form</button>
+        </div>
+        <div id="message" class="status" role="status" aria-live="polite"></div>
+      </form>
+      <div class="linkbox">
+        Database Google Sheets:
+        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar</a>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="sheetPanel">
+      <h2 style="font-size:19px;margin-top:0">Rekapan Materi Ajar</h2>
+      <p class="intro">Rekapan lengkap, ringkasan, dan daftar <b>Nama Ust/ah</b> tersimpan di Google Spreadsheet.</p>
+      <p><a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka tab Input Materi, Rekapan Semua, Ringkasan, dan Nama Ust/ah di Google Sheets ↗</a></p>
+    </section>
+  </main>
+
+  <footer>Ma'had Al Islam Darussalam · Pengkok, Kedawung, Sragen</footer>
+</div>
+
 <script>
-  // URL Web App Google Apps Script yang telah digunakan pada pengaturan sebelumnya.
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxyss2nUHlVPItPQNPHyu5VcH8U4DY0qQDb2htjwgMc-2ymsb49iBdiHJrXSDlUGZX8/exec';
+  const SHEET_ID = '1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU';
+  const NAMA_SHEET_NAME = 'Nama Ust/ah';
+
+  const landingScreen = document.getElementById('landingScreen');
+  const appScreen = document.getElementById('appScreen');
+  const landingStatus = document.getElementById('landingStatus');
+
   const form = document.getElementById('materiForm');
+  const guruInput = document.getElementById('guru');
+  const guruSuggestions = document.getElementById('guruSuggestions');
+  const guruHint = document.getElementById('guruHint');
   const statusSelect = document.getElementById('statusMateri');
   const alasanWrap = document.getElementById('alasanWrap');
   const belumWrap = document.getElementById('belumWrap');
   const alasan = document.getElementById('alasan');
   const msg = document.getElementById('message');
   const submitBtn = document.getElementById('submitBtn');
+
+  let daftarNama = [];
+  let deferredPrompt = null;
+
   document.getElementById('tanggal').value = new Date().toLocaleDateString('en-CA');
-  function updateStatusFields(){const no=statusSelect.value==='Tidak Selesai';alasanWrap.classList.toggle('hidden',!no);belumWrap.classList.toggle('hidden',!no);alasan.required=no;}
-  statusSelect.addEventListener('change',updateStatusFields);
-  function showMessage(text,type){msg.textContent=text;msg.className='status show '+type;}
-  document.getElementById('tabInput').addEventListener('click',()=>{document.getElementById('inputPanel').classList.remove('hidden');document.getElementById('sheetPanel').classList.add('hidden');document.getElementById('tabInput').classList.add('active');document.getElementById('tabSheet').classList.remove('active');});
-  document.getElementById('tabSheet').addEventListener('click',()=>{document.getElementById('inputPanel').classList.add('hidden');document.getElementById('sheetPanel').classList.remove('hidden');document.getElementById('tabSheet').classList.add('active');document.getElementById('tabInput').classList.remove('active');});
-  form.addEventListener('reset',()=>{setTimeout(()=>{document.getElementById('tanggal').value=new Date().toLocaleDateString('en-CA');updateStatusFields();msg.className='status';},0);});
-  function sendToAppsScript(data){
-    return new Promise((resolve,reject)=>{
-      const callbackName='darussalamCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2);
-      const script=document.createElement('script');
-      const timeout=setTimeout(()=>finish(new Error('Waktu tunggu habis. Periksa URL Web App dan deployment Apps Script.')),20000);
-      function finish(err,result){
-        clearTimeout(timeout); delete window[callbackName]; script.remove();
-        if(err) reject(err); else resolve(result);
+
+  // ===== NAVIGASI BERANDA <-> APLIKASI =====
+  function openApp(tab = 'input') {
+    landingScreen.classList.add('hidden');
+    appScreen.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (tab === 'sheet') {
+      showTab('sheet');
+    } else {
+      showTab('input');
+    }
+  }
+  function openHome() {
+    appScreen.classList.add('hidden');
+    landingScreen.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function showTab(tab) {
+    const isInput = tab === 'input';
+    document.getElementById('inputPanel').classList.toggle('hidden', !isInput);
+    document.getElementById('sheetPanel').classList.toggle('hidden', isInput);
+    document.getElementById('tabInput').classList.toggle('active', isInput);
+    document.getElementById('tabSheet').classList.toggle('active', !isInput);
+  }
+
+  document.getElementById('btnStartApp').addEventListener('click', () => openApp('input'));
+  document.getElementById('btnGoInput').addEventListener('click', () => openApp('input'));
+  document.getElementById('btnGoRekap').addEventListener('click', () => openApp('sheet'));
+  document.getElementById('btnBackHome').addEventListener('click', openHome);
+  document.getElementById('tabInput').addEventListener('click', () => showTab('input'));
+  document.getElementById('tabSheet').addEventListener('click', () => showTab('sheet'));
+
+  // ===== SHARE & INSTALL PWA =====
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  document.getElementById('btnInstallApp').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    } else {
+      alert('Untuk menginstall di Android, buka menu titik tiga browser (Chrome) lalu pilih "Tambahkan ke layar utama" atau "Install aplikasi".');
+    }
+  });
+  document.getElementById('btnNativeShare').addEventListener('click', async () => {
+    const shareData = {
+      title: "Rekap Materi Ajar - Ma'had Al Islam Darussalam",
+      text: "Aplikasi input dan rekap materi ajar Ma'had Al Islam Darussalam, Pengkok, Kedawung, Sragen.",
+      url: location.href
+    };
+    if (navigator.share) {
+      try { await navigator.share(shareData); } catch (_) {}
+    } else {
+      copyAppLink();
+    }
+  });
+  document.getElementById('btnShareWa').addEventListener('click', () => {
+    const text = encodeURIComponent("Rekap Materi Ajar - Ma'had Al Islam Darussalam:\n" + location.href);
+    window.open('https://wa.me/?text=' + text, '_blank', 'noopener');
+  });
+  function copyAppLink() {
+    navigator.clipboard?.writeText(location.href).then(() => {
+      landingStatus.textContent = 'Link aplikasi berhasil disalin!';
+    }).catch(() => {
+      landingStatus.textContent = 'Salin link manual dari address bar browser.';
+    });
+  }
+  document.getElementById('btnCopyLink').addEventListener('click', copyAppLink);
+
+  // ===== AMBIL DAFTAR NAMA DARI SHEET "Nama Ust/ah" =====
+  function parseCSV(text) {
+    const rows = [];
+    const lines = text.split(/\r?\n/);
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const cells = [];
+      let cur = '', inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          cells.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
       }
-      window[callbackName]=(result)=>finish(null,result);
-      script.onerror=()=>finish(new Error('Tidak dapat menghubungi Google Apps Script. Periksa URL /exec, izin akses Anyone, dan koneksi internet.'));
-      const params=new URLSearchParams({...data,action:'submit',callback:callbackName});
-      script.src=SCRIPT_URL+'?'+params.toString();
+      cells.push(cur.trim());
+      if (cells[0]) rows.push(cells[0]);
+    }
+    return rows;
+  }
+
+  async function loadNamaGuru() {
+    try {
+      const cached = localStorage.getItem('darussalam_nama_ust');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length) {
+          daftarNama = parsed;
+        }
+      }
+    } catch (_) {}
+
+    // Ambil langsung via Google Sheets gviz CSV endpoint (tidak perlu ubah Code.gs)
+    try {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(NAMA_SHEET_NAME)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const csv = await res.text();
+      const rawNames = parseCSV(csv);
+      // Hapus baris header umum jika ada
+      const cleaned = rawNames.filter((n, idx) => {
+        const low = n.toLowerCase();
+        if (idx === 0 && (low === 'nama' || low.includes('nama ust') || low === 'nama guru')) return false;
+        return n.length > 0;
+      });
+      if (cleaned.length > 0) {
+        daftarNama = [...new Set(cleaned)];
+        localStorage.setItem('darussalam_nama_ust', JSON.stringify(daftarNama));
+        guruHint.textContent = `Tersedia ${daftarNama.length} nama dari sheet "${NAMA_SHEET_NAME}". Ketik 2–3 huruf untuk memilih.`;
+        landingStatus.textContent = `Sinkronisasi: ${daftarNama.length} nama Ust/ah siap.`;
+        return;
+      }
+    } catch (_) {}
+
+    if (daftarNama.length > 0) {
+      guruHint.textContent = `Menggunakan cache (${daftarNama.length} nama). Ketik 2–3 huruf untuk memilih.`;
+      landingStatus.textContent = `Sinkronisasi: cache lokal (${daftarNama.length} nama).`;
+    } else {
+      guruHint.textContent = `Pastikan sheet "${NAMA_SHEET_NAME}" sudah dibuat di Google Sheets dan berisi daftar nama di kolom A.`;
+      landingStatus.textContent = `Sheet "${NAMA_SHEET_NAME}" belum berisi data / belum bisa diakses.`;
+    }
+  }
+
+  // ===== AUTOCOMPLETE SAAT KETIK 2-3 HURUF =====
+  function renderSuggestions(query) {
+    const q = query.trim().toLowerCase();
+    if (q.length < 2) {
+      guruSuggestions.classList.add('hidden');
+      guruSuggestions.innerHTML = '';
+      return;
+    }
+    const matches = daftarNama.filter(nama => nama.toLowerCase().includes(q)).slice(0, 12);
+    guruSuggestions.innerHTML = '';
+    if (matches.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'suggestion-empty';
+      empty.textContent = 'Nama tidak ditemukan di daftar. Anda tetap bisa mengetik manual.';
+      guruSuggestions.appendChild(empty);
+    } else {
+      matches.forEach(nama => {
+        const item = document.createElement('div');
+        item.className = 'suggestion-item';
+        item.setAttribute('role', 'option');
+        item.textContent = nama;
+        item.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          guruInput.value = nama;
+          guruSuggestions.classList.add('hidden');
+        });
+        guruSuggestions.appendChild(item);
+      });
+    }
+    guruSuggestions.classList.remove('hidden');
+  }
+
+  guruInput.addEventListener('input', () => renderSuggestions(guruInput.value));
+  guruInput.addEventListener('focus', () => {
+    if (guruInput.value.trim().length >= 2) renderSuggestions(guruInput.value);
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.autocomplete-wrap')) {
+      guruSuggestions.classList.add('hidden');
+    }
+  });
+
+  // ===== LOGIKA FORM & KIRIM KE APPS SCRIPT =====
+  function updateStatusFields() {
+    const no = statusSelect.value === 'Tidak Selesai';
+    alasanWrap.classList.toggle('hidden', !no);
+    belumWrap.classList.toggle('hidden', !no);
+    alasan.required = no;
+  }
+  statusSelect.addEventListener('change', updateStatusFields);
+
+  function showMessage(text, type) {
+    msg.textContent = text;
+    msg.className = 'status show ' + type;
+  }
+
+  form.addEventListener('reset', () => {
+    setTimeout(() => {
+      document.getElementById('tanggal').value = new Date().toLocaleDateString('en-CA');
+      updateStatusFields();
+      guruSuggestions.classList.add('hidden');
+      msg.className = 'status';
+    }, 0);
+  });
+
+  function sendToAppsScript(data) {
+    return new Promise((resolve, reject) => {
+      const callbackName = 'darussalamCallback_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+      const script = document.createElement('script');
+      const timeout = setTimeout(() => finish(new Error('Waktu tunggu habis. Periksa URL Web App dan deployment Apps Script.')), 20000);
+      function finish(err, result) {
+        clearTimeout(timeout);
+        delete window[callbackName];
+        script.remove();
+        if (err) reject(err); else resolve(result);
+      }
+      window[callbackName] = (result) => finish(null, result);
+      script.onerror = () => finish(new Error('Tidak dapat menghubungi Google Apps Script. Periksa URL /exec, izin akses Anyone, dan koneksi internet.'));
+      const params = new URLSearchParams({ ...data, action: 'submit', callback: callbackName });
+      script.src = SCRIPT_URL + '?' + params.toString();
       document.head.appendChild(script);
     });
   }
-  form.addEventListener('submit',async(e)=>{
-    e.preventDefault(); if(!form.reportValidity()) return;
-    const data={
-      tanggal:form.elements.tanggal.value,
-      namaGuru:form.elements.namaGuru.value.trim(),
-      kelasJenjang:form.elements.kelasJenjang.value.trim(),
-      mataPelajaran:form.elements.mataPelajaran.value.trim(),
-      jamPelajaran:form.elements.jamPelajaran.value.trim(),
-      babMateri:form.elements.babMateri.value.trim(),
-      status:form.elements.status.value,
-      alasan:form.elements.alasan.value.trim(),
-      materiBelumSelesai:form.elements.materiBelumSelesai.value.trim(),
-      rencanaTindakLanjut:form.elements.rencanaTindakLanjut.value.trim(),
-      waktuInput:new Date().toISOString(),
-      idPengiriman:(window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('laporan-'+Date.now()+'-'+Math.random().toString(36).slice(2))
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = {
+      tanggal: form.elements.tanggal.value,
+      namaGuru: form.elements.namaGuru.value.trim(),
+      kelasJenjang: form.elements.kelasJenjang.value.trim(),
+      mataPelajaran: form.elements.mataPelajaran.value.trim(),
+      jamPelajaran: form.elements.jamPelajaran.value.trim(),
+      babMateri: form.elements.babMateri.value.trim(),
+      status: form.elements.status.value,
+      alasan: form.elements.alasan.value.trim(),
+      materiBelumSelesai: form.elements.materiBelumSelesai.value.trim(),
+      rencanaTindakLanjut: form.elements.rencanaTindakLanjut.value.trim(),
+      waktuInput: new Date().toISOString(),
+      idPengiriman: (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : ('laporan-' + Date.now() + '-' + Math.random().toString(36).slice(2))
     };
-    submitBtn.disabled=true; submitBtn.textContent='Mengirim…';
-    showMessage('Menghubungi Google Sheets…','info');
-    try{
-      const result=await sendToAppsScript(data);
-      if(!result || result.success!==true) throw new Error(result && result.message ? result.message : 'Server tidak mengonfirmasi penyimpanan.');
-      showMessage((result.duplicate?'Laporan ini sudah pernah tersimpan. ':'Berhasil! ')+result.message+(result.row?' (Baris '+result.row+')':''),'ok');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Mengirim…';
+    showMessage('Menghubungi Google Sheets…', 'info');
+    try {
+      const result = await sendToAppsScript(data);
+      if (!result || result.success !== true) {
+        throw new Error(result && result.message ? result.message : 'Server tidak mengonfirmasi penyimpanan.');
+      }
+      showMessage((result.duplicate ? 'Laporan ini sudah pernah tersimpan. ' : 'Berhasil! ') + result.message + (result.row ? ' (Baris ' + result.row + ')' : ''), 'ok');
       form.reset();
-    }catch(err){
-      showMessage('BELUM TERSIMPAN: '+err.message+' Pastikan Code.gs terbaru sudah di-deploy sebagai New version pada deployment yang sama.','err');
-    }finally{
-      submitBtn.disabled=false; submitBtn.textContent='Kirim Laporan';
+    } catch (err) {
+      showMessage('BELUM TERSIMPAN: ' + err.message + ' Pastikan Code.gs terbaru sudah di-deploy sebagai New version pada deployment yang sama.', 'err');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Kirim Laporan';
     }
   });
-  if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('SW gagal:',err)));}
+
+  // Muat daftar nama saat halaman dibuka
+  loadNamaGuru();
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW gagal:', err)));
+  }
 </script>
 </body>
 </html>
