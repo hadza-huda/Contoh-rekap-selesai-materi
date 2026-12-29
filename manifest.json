@@ -1,32 +1,25 @@
-
 {
-  "id": "./",
-  "name": "Rekap Materi Darussalam",
+  "name": "Contoh Rekap Penyelesaian Materi",
   "short_name": "Rekap Materi",
-  "description": "Rekap Penyelesaian Materi Ajar Ma'had Al-Islam Darussalam",
-  "lang": "id",
+  "description": "Rekap penyelesaian materi ajar Ma'had Al-Islam Darussalam",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
+  "orientation": "portrait",
   "background_color": "#f1f5f1",
   "theme_color": "#14532d",
-  "categories": [
-    "education",
-    "productivity"
-  ],
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "./LOGO.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./LOGO.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
