@@ -1,4 +1,4 @@
-const CACHE_NAME = "rekap-materi-v2";
+const CACHE_NAME = "rekap-materi-v3";
 const ASSETS = [
   "./",
   "./index.html",
