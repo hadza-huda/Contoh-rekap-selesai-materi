@@ -288,6 +288,17 @@ button {
 .secondary { background: #e5e7eb; color: #111827; }
 .gold { background: #d4af37; color: #17230e; }
 .danger { background: #fee2e2; color: #991b1b; }
+.link-btn {
+  display: inline-block;
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid #86efac;
+  padding: 9px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+}
 .hidden { display: none !important; }
 .stats {
   display: grid;
@@ -499,7 +510,15 @@ footer {
         <section class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <h2 style="margin:0;">📊 Ringkasan Seluruh Rekapan</h2>
-            <button class="secondary" type="button" onclick="kunciAdmin()">🔒 Kunci Kembali</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a
+                class="link-btn"
+                href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit?gid=1731528289#gid=1731528289"
+                target="_blank"
+                rel="noopener noreferrer"
+              >📊 Buka Google Sheet</a>
+              <button class="secondary" type="button" onclick="kunciAdmin()">🔒 Kunci Kembali</button>
+            </div>
           </div>
           <br>
           <div class="stats">
@@ -576,7 +595,7 @@ footer {
 
         <section class="card">
           <h2>🗃️ Cadangan dan Pemulihan Data</h2>
-          <p>Data utama tersimpan di Google Sheet dan di-cache di browser perangkat ini.</p>
+          <p>Data utama terhubung ke Google Sheet (<a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit?gid=1731528289#gid=1731528289" target="_blank" rel="noopener noreferrer">Rekap Materi Darussalam - Database</a>) dan di-cache di browser perangkat ini.</p>
           <button class="gold" onclick="exportJSON()">⬇ Cadangkan Data JSON</button>
           <button class="primary" onclick="exportCSV()">⬇ Ekspor Excel / CSV</button>
           <label>Import cadangan JSON</label>
@@ -594,7 +613,12 @@ footer {
 </div>
 
 <script>
-// Ganti dengan URL Web App Google Apps Script dari Google Sheet Anda
+// Alamat Google Sheet Anda (gid=1731528289)
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit?gid=1731528289#gid=1731528289";
+const SHEET_ID = "1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU";
+const SHEET_GID = "1731528289";
+
+// Isi dengan URL Web App Google Apps Script dari Google Sheet di atas agar sinkronisasi otomatis aktif
 const GAS_URL = "ISI_URL_WEB_APP_APPS_SCRIPT_ANDA";
 
 const KEY = "rekapDarussalamPWA";
@@ -621,7 +645,7 @@ $("tanggal").value = new Date().toLocaleDateString("en-CA");
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&","<":"<",">":">",'"':""","'":"'"
   }[c]));
 }
 
@@ -636,14 +660,14 @@ function hasGas() {
 
 async function syncFromSheet() {
   if (!hasGas()) {
-    $("syncStatus").textContent = "Mode lokal (isi GAS_URL untuk sync Google Sheet)";
+    $("syncStatus").textContent = `Sheet terpasang (${SHEET_GID}) — isi GAS_URL untuk sinkronisasi`;
     return;
   }
   try {
     $("syncStatus").textContent = "Sinkronisasi Google Sheet...";
     const [resRec, resGuru] = await Promise.all([
-      fetch(`${GAS_URL}?action=list`),
-      fetch(`${GAS_URL}?action=guru`)
+      fetch(`${GAS_URL}?action=list&gid=${SHEET_GID}`),
+      fetch(`${GAS_URL}?action=guru&gid=${SHEET_GID}`)
     ]);
     const dataRec = await resRec.json();
     const dataGuru = await resGuru.json();
@@ -684,7 +708,7 @@ async function postToSheet(payload) {
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ ...payload, sheetId: SHEET_ID, gid: SHEET_GID })
     });
   } catch (err) {
     console.warn("Gagal kirim ke Sheet:", err);
