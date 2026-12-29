@@ -1,164 +1,553 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Aplikasi rekap penyelesaian materi ajar Ma’had Al-Islam Darussalam.">
+<meta name="theme-color" content="#14532d">
+<meta name="description" content="Rekap penyelesaian materi ajar Ma'had Al-Islam Darussalam">
+<title>Rekap Materi Darussalam</title>
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
 <style>
-:root{--navy:#173b57;--blue:#246b8e;--teal:#168477;--bg:#f3f6f8;--line:#dce5ea;--muted:#617381}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#20313d}
-header{background:linear-gradient(120deg,#173b57,#246b8e);color:white;padding:22px 18px}
-header h1{font-size:22px;margin:0 0 6px}header p{margin:0;opacity:.9;font-size:13px}
-main{max-width:1100px;margin:18px auto;padding:0 14px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tab{border:1px solid var(--line);background:white;color:var(--navy);padding:11px 15px;border-radius:10px;font-weight:700;cursor:pointer}
-.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
-.panel{display:none;background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 12px #16384b0b}
-.panel.active{display:block}
-h2{font-size:18px;margin:0 0 14px;color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{display:flex;flex-direction:column;gap:6px}.wide{grid-column:1/-1}
-label{font-size:13px;font-weight:700;color:#344c5b}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8df;border-radius:8px;font:inherit;background:white;color:#20313d}
-textarea{min-height:82px;resize:vertical}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-button,.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:white}
-button.secondary{background:#eaf0f3;color:var(--navy)}button.danger{background:#a83d3d}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}
-.stat{padding:14px;border-radius:11px;background:#f0f6f8;border:1px solid var(--line)}
-.stat strong{display:block;font-size:25px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
-.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;min-width:850px;font-size:13px}
-th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:#edf3f6;color:var(--navy);position:sticky;top:0}
-tr:last-child td{border-bottom:0}
-.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:11px;font-weight:700}
-.done{background:#dff4e9;color:#14623e}.notdone{background:#fff0d9;color:#88510a}
-.empty{text-align:center;color:var(--muted);padding:25px}
-.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
-@media(max-width:650px){.grid,.filters{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.panel{padding:13px}header h1{font-size:19px}}
-@media print{header,.tabs,.actions,.filters,.no-print{display:none!important}body{background:white}.panel{display:block!important;border:0;box-shadow:none;padding:0;margin-bottom:20px}main{max-width:none;margin:0;padding:0}.tablewrap{overflow:visible}table{min-width:0;font-size:10px}th,td{padding:5px}}
+:root {
+  --green: #14532d;
+  --gold: #d4af37;
+  --bg: #f1f5f1;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: #1f2937;
+}
+header {
+  background: linear-gradient(135deg,#14532d,#166534);
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+}
+header h1 { margin: 0 0 10px; font-size: 23px; }
+header p { margin: 0; font-size: 13px; }
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 15px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000012;
+}
+h2 {
+  color: var(--green);
+  font-size: 19px;
+  margin-top: 0;
+}
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 12px 0 6px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+}
+textarea { min-height: 75px; resize: vertical; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 15px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px 3px 5px 0;
+}
+.primary { background: var(--green); color: white; }
+.secondary { background: #e5e7eb; color: #111827; }
+.gold { background: #d4af37; color: #17230e; }
+.danger { background: #fee2e2; color: #991b1b; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+}
+.stat {
+  background: #ecfdf5;
+  padding: 15px;
+  border-radius: 9px;
+  text-align: center;
+}
+.stat strong {
+  display: block;
+  font-size: 26px;
+  color: var(--green);
+}
+.stat span { font-size: 12px; }
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 650px;
+}
+th,td {
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #14532d; color: white; }
+tr:nth-child(even) { background: #f9fafb; }
+.badge {
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.done { background: #dcfce7; color: #166534; }
+.notdone { background: #fee2e2; color: #991b1b; }
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: #64748b;
+}
+@media(max-width:600px) {
+  .grid { grid-template-columns: 1fr; gap: 0; }
+  .stats { grid-template-columns: 1fr; }
+  header h1 { font-size: 20px; }
+  main { padding: 10px; }
+  .card { padding: 15px; }
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <h1>REKAP PENYELESAIAN MATERI AJAR</h1>
-  <p>Ma’had Al-Islam Darussalam · Catatan capaian materi pembelajaran</p>
+  <p>Ma’had Al-Islam Darussalam</p>
+  <p>Catatan capaian materi pembelajaran</p>
 </header>
+
 <main>
-  <nav class="tabs no-print">
-    <button class="tab active" data-tab="input">Input Materi</button>
-    <button class="tab" data-tab="all">Rekapan Semua</button>
-    <button class="tab" data-tab="summary">Ringkasan</button>
-  </nav>
 
-  <section class="panel active" id="input">
-    <h2 id="formTitle">Input Capaian Materi</h2>
-    <form id="materiForm">
-      <input type="hidden" id="editId">
-      <div class="grid">
-        <div class="field"><label for="tanggal">Tanggal KBM</label><input id="tanggal" type="date" required></div>
-        <div class="field"><label for="guru">Nama Guru</label><input id="guru" placeholder="Nama guru pengampu" required></div>
-        <div class="field"><label for="kelas">Kelas/Jenjang</label><input id="kelas" placeholder="Contoh: Kelas 7 / Tsanawiyah" required></div>
-        <div class="field"><label for="mapel">Mata Pelajaran</label><input id="mapel" placeholder="Nama mata pelajaran" required></div>
-        <div class="field"><label for="jam">Jam Ke / Sesi</label><input id="jam" placeholder="Contoh: Jam ke-1 atau 08.00–09.00"></div>
-        <div class="field"><label for="bab">Bab / Pokok Bahasan</label><input id="bab" placeholder="Bab atau pokok bahasan"></div>
-        <div class="field wide"><label for="materi">Materi yang Direncanakan / Diajarkan</label><textarea id="materi" placeholder="Tuliskan materi ajar pada pertemuan ini..." required></textarea></div>
-        <div class="field"><label for="status">Status Materi</label><select id="status" required><option value="Selesai">Selesai</option><option value="Tidak selesai">Tidak selesai</option></select></div>
-        <div class="field"><label for="alasan">Alasan (jika tidak selesai)</label><select id="alasan"><option value="">-- Pilih alasan --</option><option>Waktu pembelajaran terbatas</option><option>Santri belum memahami materi</option><option>Guru berhalangan / kegiatan lain</option><option>Kegiatan ma’had / agenda khusus</option><option>Kendala sarana atau teknis</option><option>Lainnya</option></select></div>
-        <div class="field wide"><label for="belum">Materi yang Belum Selesai / Sisa Materi</label><textarea id="belum" placeholder="Tuliskan bagian materi yang belum sempat disampaikan atau dituntaskan..."></textarea></div>
-        <div class="field wide"><label for="tindak">Rencana Tindak Lanjut / Pertemuan Berikutnya</label><textarea id="tindak" placeholder="Contoh: Dilanjutkan pada pertemuan berikutnya, penguatan, latihan, atau evaluasi..."></textarea></div>
-        <div class="field wide"><label for="catatan">Catatan Tambahan</label><textarea id="catatan" placeholder="Catatan lain (opsional)"></textarea></div>
-      </div>
-      <div class="actions">
-        <button type="submit" id="saveBtn">Simpan Rekapan</button>
-        <button type="button" class="secondary" id="resetBtn">Bersihkan Form</button>
-      </div>
-    </form>
-    <p class="note">Data tersimpan di penyimpanan browser pada perangkat ini. Gunakan fitur ekspor/cadangkan secara berkala agar data tidak hilang saat data browser dibersihkan.</p>
-  </section>
+<section class="card">
+<h2>📝 Input Capaian Materi</h2>
 
-  <section class="panel" id="all">
-    <h2>Rekapan Semua Capaian Materi</h2>
-    <div class="filters no-print">
-      <input id="q" placeholder="Cari guru, kelas, mapel, materi...">
-      <select id="fStatus"><option value="">Semua status</option><option>Selesai</option><option>Tidak selesai</option></select>
-      <input id="fGuru" placeholder="Filter nama guru">
-      <input id="fMapel" placeholder="Filter mata pelajaran">
-    </div>
-    <div class="actions no-print">
-      <button type="button" id="csvBtn">Ekspor CSV / Excel</button>
-      <button type="button" class="secondary" id="jsonBtn">Cadangkan Data</button>
-      <button type="button" class="secondary" id="importBtn">Pulihkan Data</button>
-      <input type="file" id="jsonFile" accept=".json,application/json" hidden>
-      <button type="button" class="secondary" onclick="window.print()">Cetak Rekapan</button>
-    </div>
-    <div class="tablewrap" style="margin-top:12px">
-      <table>
-        <thead><tr><th>Tanggal</th><th>Guru</th><th>Kelas</th><th>Mapel / Jam</th><th>Materi Ajar</th><th>Status</th><th>Alasan</th><th>Materi Belum Selesai</th><th>Tindak Lanjut</th><th class="no-print">Aksi</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-    <p class="note" id="countLabel"></p>
-  </section>
+<form id="form">
+<input type="hidden" id="editId">
 
-  <section class="panel" id="summary">
-    <h2>Ringkasan Seluruh Rekapan</h2>
-    <div class="stats">
-      <div class="stat"><strong id="total">0</strong><span>Total catatan KBM</span></div>
-      <div class="stat"><strong id="done">0</strong><span>Materi selesai</span></div>
-      <div class="stat"><strong id="pending">0</strong><span>Materi tidak selesai</span></div>
-    </div>
-    <h2 style="margin-top:20px">Daftar Materi yang Belum Selesai</h2>
-    <div class="tablewrap">
-      <table style="min-width:650px"><thead><tr><th>Tanggal</th><th>Guru</th><th>Kelas / Mapel</th><th>Materi yang belum selesai</th><th>Alasan</th><th>Rencana tindak lanjut</th></tr></thead><tbody id="pendingRows"></tbody></table>
-    </div>
-    <p class="note">Ringkasan dihitung otomatis dari seluruh data yang sudah disimpan.</p>
-  </section>
+<div class="grid">
+<div>
+<label>Tanggal KBM</label>
+<input type="date" id="tanggal" required>
+</div>
+<div>
+<label>Nama Guru</label>
+<input id="guru" placeholder="Nama guru pengampu" required>
+</div>
+<div>
+<label>Kelas / Jenjang</label>
+<input id="kelas" placeholder="Contoh: Kelas 7 / Tsanawiyah" required>
+</div>
+<div>
+<label>Mata Pelajaran</label>
+<input id="mapel" placeholder="Nama mata pelajaran" required>
+</div>
+<div>
+<label>Jam Ke / Sesi</label>
+<input id="jam" placeholder="Jam ke-1 atau 08.00–09.00">
+</div>
+<div>
+<label>Bab / Pokok Bahasan</label>
+<input id="bab" placeholder="Bab atau pokok bahasan">
+</div>
+</div>
+
+<label>Materi yang Direncanakan / Diajarkan</label>
+<textarea id="materi" required></textarea>
+
+<label>Status Materi</label>
+<select id="status" required>
+<option value="Selesai">Selesai</option>
+<option value="Tidak Selesai">Tidak Selesai</option>
+</select>
+
+<label>Alasan (jika tidak selesai)</label>
+<select id="alasan">
+<option value="">-- Pilih alasan --</option>
+<option>Waktu KBM terbatas</option>
+<option>Materi terlalu banyak</option>
+<option>Santri belum memahami materi</option>
+<option>Gangguan kegiatan / agenda Ma’had</option>
+<option>Guru berhalangan</option>
+<option>Lainnya</option>
+</select>
+
+<label>Materi yang Belum Selesai / Sisa Materi</label>
+<textarea id="sisa"></textarea>
+
+<label>Rencana Tindak Lanjut / Pertemuan Berikutnya</label>
+<textarea id="tindak"></textarea>
+
+<label>Catatan Tambahan</label>
+<textarea id="catatan"></textarea>
+
+<br>
+<button class="primary" type="submit">💾 Simpan Rekapan</button>
+<button class="secondary" type="button" onclick="resetForm()">Bersihkan Form</button>
+</form>
+</section>
+
+<section class="card">
+<h2>📊 Ringkasan Seluruh Rekapan</h2>
+<div class="stats">
+<div class="stat">
+<strong id="total">0</strong>
+<span>Total Catatan KBM</span>
+</div>
+<div class="stat">
+<strong id="selesai">0</strong>
+<span>Materi Selesai</span>
+</div>
+<div class="stat">
+<strong id="belum">0</strong>
+<span>Materi Tidak Selesai</span>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>📚 Rekapan Semua Capaian Materi</h2>
+<div class="grid">
+<div>
+<label>Filter Guru</label>
+<input id="filterGuru" placeholder="Nama guru..." oninput="render()">
+</div>
+<div>
+<label>Filter Kelas</label>
+<input id="filterKelas" placeholder="Nama kelas..." oninput="render()">
+</div>
+<div>
+<label>Filter Mata Pelajaran</label>
+<input id="filterMapel" placeholder="Mata pelajaran..." oninput="render()">
+</div>
+<div>
+<label>Filter Status</label>
+<select id="filterStatus" onchange="render()">
+<option value="">Semua Status</option>
+<option>Selesai</option>
+<option>Tidak Selesai</option>
+</select>
+</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Tanggal</th>
+<th>Guru</th>
+<th>Kelas</th>
+<th>Mapel / Jam</th>
+<th>Materi Ajar</th>
+<th>Status</th>
+<th>Alasan</th>
+<th>Materi Belum Selesai</th>
+<th>Tindak Lanjut</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="dataTabel"></tbody>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>⚠️ Daftar Materi yang Belum Selesai</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Tanggal</th>
+<th>Guru</th>
+<th>Kelas / Mapel</th>
+<th>Materi yang Belum Selesai</th>
+<th>Alasan</th>
+<th>Rencana Tindak Lanjut</th>
+</tr>
+</thead>
+<tbody id="tabelBelum"></tbody>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>🗃️ Cadangan dan Pemulihan Data</h2>
+<p>Data tersimpan di browser perangkat ini. Cadangkan secara berkala agar tidak hilang.</p>
+<button class="gold" onclick="exportJSON()">⬇ Cadangkan Data JSON</button>
+<button class="primary" onclick="exportCSV()">⬇ Ekspor Excel / CSV</button>
+<label>Import cadangan JSON</label>
+<input type="file" id="importFile" accept=".json">
+<button class="secondary" onclick="importJSON()">⬆ Pulihkan Data JSON</button>
+<button class="danger" onclick="hapusSemua()">Hapus Semua Data</button>
+<p id="pesan"></p>
+</section>
+
 </main>
+
+<footer>
+Ma’had Al-Islam Darussalam<br>
+Rekap Penyelesaian Materi Ajar
+</footer>
+
 <script>
-const KEY='darussalam_rekap_materi_v1';
-let data=load();
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-const $=id=>document.getElementById(id);
-const fields=['tanggal','guru','kelas','mapel','jam','bab','materi','status','alasan','belum','tindak','catatan'];
-function val(id){return $(id).value.trim()}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function resetForm(){ $('materiForm').reset();$('editId').value='';$('formTitle').textContent='Input Capaian Materi';$('saveBtn').textContent='Simpan Rekapan';$('tanggal').value=new Date().toISOString().slice(0,10)}
-$('materiForm').addEventListener('submit',e=>{
- e.preventDefault();
- const item={};fields.forEach(k=>item[k]=val(k));
- if(item.status==='Selesai'){item.alasan='';item.belum=''}
- if(item.status==='Tidak selesai'&&!item.alasan)item.alasan='Belum diisi';
- const id=$('editId').value;
- if(id){const i=data.findIndex(x=>x.id===id);if(i>=0)data[i]={...data[i],...item}}
- else data.unshift({id:String(Date.now())+'-'+Math.random().toString(36).slice(2,7),...item});
- persist();resetForm();showTab('all');
-});
-$('resetBtn').onclick=resetForm;
-function showTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===name));if(name==='all'||name==='summary')render()}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-function filtered(){let q=val('q').toLowerCase(),s=val('fStatus'),g=val('fGuru').toLowerCase(),m=val('fMapel').toLowerCase();return data.filter(x=>(!s||x.status===s)&&(!g||(x.guru||'').toLowerCase().includes(g))&&(!m||(x.mapel||'').toLowerCase().includes(m))&&(!q||[x.guru,x.kelas,x.mapel,x.materi,x.bab,x.belum,x.alasan].join(' ').toLowerCase().includes(q)))}
-function render(){
- const list=filtered();
- $('rows').innerHTML=list.length?list.map(x=>`<tr><td>${esc(x.tanggal)}</td><td>${esc(x.guru)}</td><td>${esc(x.kelas)}</td><td>${esc(x.mapel)}<br><small>${esc(x.jam)}</small></td><td>${esc(x.bab?x.bab+' — ':'')}${esc(x.materi)}</td><td><span class="pill ${x.status==='Selesai'?'done':'notdone'}">${esc(x.status)}</span></td><td>${esc(x.alasan||'-')}</td><td>${esc(x.belum||'-')}</td><td>${esc(x.tindak||'-')}</td><td class="no-print"><button class="secondary" onclick="editItem('${x.id}')">Edit</button> <button class="danger" onclick="deleteItem('${x.id}')">Hapus</button></td></tr>`).join(''):'<tr><td colspan="10" class="empty">Belum ada data yang sesuai.</td></tr>';
- $('countLabel').textContent=`Menampilkan ${list.length} dari ${data.length} catatan.`;
- const d=data.filter(x=>x.status==='Selesai').length,p=data.filter(x=>x.status==='Tidak selesai').length;
- $('total').textContent=data.length;$('done').textContent=d;$('pending').textContent=p;
- const pend=data.filter(x=>x.status==='Tidak selesai');
- $('pendingRows').innerHTML=pend.length?pend.map(x=>`<tr><td>${esc(x.tanggal)}</td><td>${esc(x.guru)}</td><td>${esc(x.kelas)}<br>${esc(x.mapel)}</td><td>${esc(x.belum||'Belum dirinci')}</td><td>${esc(x.alasan||'-')}</td><td>${esc(x.tindak||'-')}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">Alhamdulillah, belum ada materi berstatus tidak selesai.</td></tr>';
+const KEY = "rekapDarussalamPWA";
+let records = [];
+
+try {
+  records = JSON.parse(localStorage.getItem(KEY) || "[]");
+  if (!Array.isArray(records)) records = [];
+} catch(e) {
+  records = [];
 }
-function editItem(id){let x=data.find(a=>a.id===id);if(!x)return;fields.forEach(k=>$(k).value=x[k]||'');$('editId').value=id;$('formTitle').textContent='Edit Capaian Materi';$('saveBtn').textContent='Simpan Perubahan';showTab('input');window.scrollTo({top:0,behavior:'smooth'})}
-function deleteItem(id){if(confirm('Hapus catatan ini?')){data=data.filter(x=>x.id!==id);persist()}}
-['q','fStatus','fGuru','fMapel'].forEach(id=>$(id).addEventListener('input',render));
-function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
-$('csvBtn').onclick=()=>{let cols=['tanggal','guru','kelas','mapel','jam','bab','materi','status','alasan','belum','tindak','catatan'];let lines=[cols.join(';'),...filtered().map(x=>cols.map(k=>csvCell(x[k])).join(';'))];let blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});download(blob,'rekap_materi_ajar.csv')};
-$('jsonBtn').onclick=()=>download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'cadangan_rekap_materi.json');
-function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
-$('importBtn').onclick=()=>$('jsonFile').click();
-$('jsonFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!Array.isArray(v))throw Error();if(confirm('Pulihkan cadangan? Data yang ada akan diganti dengan isi file.')){data=v;persist();alert('Data berhasil dipulihkan.')}}catch(err){alert('File cadangan tidak valid.')}e.target.value=''};
-resetForm();render();
+
+const $ = id => document.getElementById(id);
+
+$("tanggal").value = new Date().toLocaleDateString("en-CA");
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(records));
+}
+
+function resetForm() {
+  $("form").reset();
+  $("editId").value = "";
+  $("tanggal").value = new Date().toLocaleDateString("en-CA");
+}
+
+$("form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const item = {
+    id: $("editId").value || String(Date.now()),
+    tanggal: $("tanggal").value,
+    guru: $("guru").value.trim(),
+    kelas: $("kelas").value.trim(),
+    mapel: $("mapel").value.trim(),
+    jam: $("jam").value.trim(),
+    bab: $("bab").value.trim(),
+    materi: $("materi").value.trim(),
+    status: $("status").value,
+    alasan: $("alasan").value,
+    sisa: $("sisa").value.trim(),
+    tindak: $("tindak").value.trim(),
+    catatan: $("catatan").value.trim()
+  };
+
+  const index = records.findIndex(r => r.id === item.id);
+
+  if(index >= 0) {
+    records[index] = item;
+  } else {
+    records.unshift(item);
+  }
+
+  save();
+  render();
+  resetForm();
+  $("pesan").textContent = "Rekapan berhasil disimpan.";
+});
+
+function editItem(id) {
+  const r = records.find(x => x.id === id);
+  if(!r) return;
+
+  Object.keys(r).forEach(k => {
+    if($(k)) $(k).value = r[k];
+  });
+
+  $("editId").value = r.id;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteItem(id) {
+  if(!confirm("Hapus rekapan ini?")) return;
+  records = records.filter(r => r.id !== id);
+  save();
+  render();
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function render() {
+  const fg = $("filterGuru").value.toLowerCase();
+  const fk = $("filterKelas").value.toLowerCase();
+  const fm = $("filterMapel").value.toLowerCase();
+  const fs = $("filterStatus").value;
+
+  const filtered = records.filter(r =>
+    r.guru.toLowerCase().includes(fg) &&
+    r.kelas.toLowerCase().includes(fk) &&
+    r.mapel.toLowerCase().includes(fm) &&
+    (!fs || r.status === fs)
+  );
+
+  $("total").textContent = records.length;
+  $("selesai").textContent =
+    records.filter(r => r.status === "Selesai").length;
+  $("belum").textContent =
+    records.filter(r => r.status === "Tidak Selesai").length;
+
+  $("dataTabel").innerHTML = filtered.map(r => `
+    <tr>
+      <td>${esc(r.tanggal)}</td>
+      <td>${esc(r.guru)}</td>
+      <td>${esc(r.kelas)}</td>
+      <td>${esc(r.mapel)}<br>${esc(r.jam)}</td>
+      <td>${esc(r.bab)}<br>${esc(r.materi)}</td>
+      <td><span class="badge ${r.status==="Selesai"?"done":"notdone"}">${esc(r.status)}</span></td>
+      <td>${esc(r.alasan)}</td>
+      <td>${esc(r.sisa)}</td>
+      <td>${esc(r.tindak)}</td>
+      <td>
+        <button class="gold" onclick="editItem('${esc(r.id)}')">Edit</button>
+        <button class="danger" onclick="deleteItem('${esc(r.id)}')">Hapus</button>
+      </td>
+    </tr>
+  `).join("");
+
+  const incomplete = records.filter(r => r.status === "Tidak Selesai");
+
+  $("tabelBelum").innerHTML = incomplete.map(r => `
+    <tr>
+      <td>${esc(r.tanggal)}</td>
+      <td>${esc(r.guru)}</td>
+      <td>${esc(r.kelas)} / ${esc(r.mapel)}</td>
+      <td>${esc(r.sisa || r.materi)}</td>
+      <td>${esc(r.alasan)}</td>
+      <td>${esc(r.tindak)}</td>
+    </tr>
+  `).join("");
+}
+
+function downloadFile(filename, content, type) {
+  const blob = new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportJSON() {
+  downloadFile("cadangan-rekap.json",
+    JSON.stringify(records,null,2),
+    "application/json");
+}
+
+function exportCSV() {
+  const cols = [
+    "tanggal","guru","kelas","mapel","jam","bab",
+    "materi","status","alasan","sisa","tindak","catatan"
+  ];
+
+  const csv = [
+    cols.join(";"),
+    ...records.map(r => cols.map(k =>
+      '"' + String(r[k] ?? "").replace(/"/g,'""') + '"'
+    ).join(";"))
+  ].join("\r\n");
+
+  downloadFile("rekap-materi.csv",
+    "\uFEFF" + csv,
+    "text/csv;charset=utf-8");
+}
+
+function importJSON() {
+  const file = $("importFile").files[0];
+  if(!file) {
+    alert("Pilih file cadangan JSON terlebih dahulu.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    try {
+      const imported = JSON.parse(reader.result);
+      if(!Array.isArray(imported)) throw new Error();
+
+      if(!confirm("Data cadangan akan ditambahkan ke data yang ada. Lanjutkan?"))
+        return;
+
+      const ids = new Set(records.map(r => r.id));
+
+      imported.forEach(r => {
+        if(!r.id || ids.has(r.id)) r.id = String(Date.now()) + Math.random();
+        records.push(r);
+        ids.add(r.id);
+      });
+
+      save();
+      render();
+      alert("Data berhasil dipulihkan.");
+    } catch(e) {
+      alert("File JSON tidak valid.");
+    }
+  };
+
+  reader.readAsText(file);
+}
+
+function hapusSemua() {
+  if(!confirm("PERINGATAN! Hapus semua data rekap di perangkat ini?"))
+    return;
+
+  if(!confirm("Pastikan sudah mencadangkan data. Yakin hapus seluruh data?"))
+    return;
+
+  records = [];
+  save();
+  render();
+}
+
+render();
+
+// PWA Service Worker
+if("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(err => console.log("SW gagal:",err));
+  });
+}
 </script>
-</body></html>
+
+</body>
+</html>
