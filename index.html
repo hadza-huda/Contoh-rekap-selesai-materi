@@ -598,7 +598,7 @@ footer {
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <a
                 class="link-btn"
-                href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit?gid=1731528289#gid=1731528289"
+                href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit?pli=1&gid=1731528289#gid=1731528289"
                 target="_blank"
                 rel="noopener noreferrer"
               >📊 Buka Google Sheet</a>
@@ -680,7 +680,7 @@ footer {
 
         <section class="card">
           <h2>🗃️ Cadangan dan Pemulihan Data</h2>
-          <p>Data utama terhubung ke Google Sheet (<a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit?gid=1731528289#gid=1731528289" target="_blank" rel="noopener noreferrer">Rekap Materi Darussalam - Database</a>) dan di-cache di browser perangkat ini.</p>
+          <p>Data utama terhubung ke Google Sheet (<a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit?pli=1&gid=1731528289#gid=1731528289" target="_blank" rel="noopener noreferrer">Rekap Materi Darussalam - Database</a>) dan di-cache di browser perangkat ini.</p>
           <button class="gold" onclick="exportJSON()">⬇ Cadangkan Data JSON</button>
           <button class="primary" onclick="exportCSV()">⬇ Ekspor Excel / CSV</button>
           <label>Import cadangan JSON</label>
@@ -812,7 +812,7 @@ async function installPWA() {
   );
 }
 
-async function fetchWithTimeout(url, ms = 6000) {
+async function fetchWithTimeout(url, ms = 7000) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
   try {
@@ -824,16 +824,35 @@ async function fetchWithTimeout(url, ms = 6000) {
 
 async function postToSheet(payload) {
   if (!hasGas()) return false;
+  const fullPayload = JSON.stringify({ ...payload, sheetId: SHEET_ID, gid: SHEET_GID });
+
+  try {
+    const res = await fetch(GAS_URL, {
+      method: "POST",
+      mode: "cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: fullPayload
+    });
+    if (res.ok) return true;
+  } catch (corsErr) {
+    // Fallback untuk Apps Script yang tidak mengembalikan header CORS pada POST
+  }
+
   try {
     await fetch(GAS_URL, {
       method: "POST",
       mode: "no-cors",
+      keepalive: true,
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ ...payload, sheetId: SHEET_ID, gid: SHEET_GID })
+      body: fullPayload
     });
     return true;
-  } catch (err) {
-    console.warn("Gagal kirim ke Sheet:", err);
+  } catch (noCorsErr) {
+    if (navigator.sendBeacon) {
+      const blob = new Blob([fullPayload], { type: "text/plain;charset=utf-8" });
+      if (navigator.sendBeacon(GAS_URL, blob)) return true;
+    }
+    console.warn("Gagal kirim ke Sheet:", noCorsErr);
     return false;
   }
 }
@@ -868,14 +887,14 @@ async function syncFromSheet() {
     $("syncStatus").textContent = "Sinkronisasi Google Sheet...";
     await pushPendingToSheet();
     const [resRec, resGuru] = await Promise.all([
-      fetchWithTimeout(`${GAS_URL}?action=list&gid=${SHEET_GID}`),
-      fetchWithTimeout(`${GAS_URL}?action=guru&gid=${SHEET_GID}`)
+      fetchWithTimeout(`${GAS_URL}?action=list&gid=${SHEET_GID}&sheetId=${SHEET_ID}`),
+      fetchWithTimeout(`${GAS_URL}?action=guru&gid=${SHEET_GID}&sheetId=${SHEET_ID}`)
     ]);
     const dataRec = await resRec.json();
     const dataGuru = await resGuru.json();
 
     if (dataRec.ok && Array.isArray(dataRec.records)) {
-      records = dataRec.records.map(r => ({
+      const remoteRecords = dataRec.records.map(r => ({
         id: String(r.id || Date.now() + Math.random()),
         tanggal: r.tanggal || "",
         guru: r.guru || "",
@@ -890,6 +909,9 @@ async function syncFromSheet() {
         tindak: r.tindak_lanjut || r.tindak || "",
         catatan: r.catatan || ""
       }));
+      if (remoteRecords.length > 0 || records.length === 0) {
+        records = remoteRecords;
+      }
     }
     if (dataGuru.ok && Array.isArray(dataGuru.guruList)) {
       guruList = Array.from(new Set([...dataGuru.guruList, ...guruList]));
@@ -901,10 +923,16 @@ async function syncFromSheet() {
       ? `Antrean kirim: ${pendingQueue.length} data`
       : "Terhubung ke Google Sheet";
   } catch (err) {
-    $("syncStatus").textContent = "Gagal sync / waktu habis — cache lokal aktif";
+    $("syncStatus").textContent = pendingQueue.length
+      ? `Antrean kirim: ${pendingQueue.length} data (cache lokal)`
+      : "Gagal sync / waktu habis — cache lokal aktif";
   }
   syncClearBtn();
 }
+
+window.addEventListener("online", () => {
+  syncFromSheet();
+});
 
 function renderGuruOptions() {
   const select = $("savedNamaSelect");
@@ -1056,6 +1084,9 @@ $("form").addEventListener("submit", async function(e) {
   $("pesan").textContent = sent
     ? "Rekapan tersimpan & dikirim ke Google Sheet."
     : "Rekapan tersimpan di lokal (antrean kirim ke Sheet saat online).";
+  $("syncStatus").textContent = pendingQueue.length
+    ? `Antrean kirim: ${pendingQueue.length} data`
+    : "Terhubung ke Google Sheet";
 });
 
 function editItem(id) {
