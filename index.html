@@ -744,8 +744,7 @@ const APP_URL = "https://hadza-huda.github.io/Contoh-rekap-selesai-materi/";
 const SHEET_ID = "1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU";
 const SHEET_GID = "1731528289";
 
-// Isi dengan URL Web App Google Apps Script (berakhiran /exec) agar sinkronisasi otomatis aktif
-const GAS_URL = "ISI_URL_WEB_APP_APPS_SCRIPT_ANDA";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxyss2nUHlVPItPQNPHyu5VcH8U4DY0qQDb2htjwgMc-2ymsb49iBdiHJrXSDlUGZX8/exec";
 
 const KEY = "rekapDarussalamPWA";
 const KEY_GURU = "rekapDarussalamGuruList";
@@ -874,7 +873,7 @@ async function fetchWithTimeout(url, ms = 6000) {
 
 async function syncFromSheet() {
   if (!hasGas()) {
-    $("syncStatus").textContent = `Cache lokal aktif (isi GAS_URL untuk Sheet ${SHEET_GID})`;
+    $("syncStatus").textContent = `Cache lokal aktif (Sheet ${SHEET_GID})`;
     refreshAuthButtons();
     return;
   }
