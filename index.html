@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14532d">
-<meta name="description" content="Rekap penyelesaian materi ajar Ma'had Al-Islam Darussalam">
-<title>Rekap Materi Darussalam</title>
+<meta name="description" content="Contoh Rekap Penyelesaian Materi — Ma'had Al-Islam Darussalam">
+<title>Contoh Rekap Penyelesaian Materi</title>
 
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./LOGO.png">
@@ -26,7 +26,7 @@ body {
   color: #1f2937;
 }
 
-/* ===== HALAMAN UTAMA / COVER (BACKGROUND POLOS + LOGO + TEKS TERPISAH) ===== */
+/* ===== HALAMAN UTAMA / COVER ===== */
 #cover-screen {
   min-height: 100vh;
   display: flex;
@@ -54,7 +54,7 @@ body {
   z-index: 2;
   width: 100%;
   max-width: 340px;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(4px);
   border: 2px solid rgba(20, 83, 45, 0.25);
   border-radius: 16px;
@@ -164,12 +164,35 @@ body {
   font-weight: bold;
   letter-spacing: 0.5px;
 }
-.btn-admin-cover {
+.cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
   margin-top: 10px;
+}
+.btn-admin-cover {
+  margin: 0;
   padding: 7px 14px;
   border-radius: 999px;
   background: var(--green);
   color: #fff;
+  font-size: 12px;
+}
+.btn-share-cover {
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 12px;
+}
+.btn-install-cover {
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #17230e;
   font-size: 12px;
 }
 .sync-status {
@@ -386,7 +409,12 @@ footer {
       </div>
 
       <button type="button" id="btnDaftarMasuk" class="btn-masuk">DAFTAR/MASUK</button>
-      <button type="button" id="btnBukaAdminCover" class="btn-admin-cover">🔒 Tab Admin</button>
+
+      <div class="cover-actions">
+        <button type="button" id="btnBukaAdminCover" class="btn-admin-cover">🔒 Tab Admin</button>
+        <button type="button" class="btn-share-cover" onclick="bagikanAplikasi()">📤 Share Aplikasi</button>
+        <button type="button" id="btnInstallCover" class="btn-install-cover hidden" onclick="installPWA()">📲 Install HP</button>
+      </div>
       <div id="syncStatus" class="sync-status">Sinkronisasi: memuat...</div>
     </div>
   </div>
@@ -397,7 +425,7 @@ footer {
   <header>
     <div class="header-brand">
       <img src="./LOGO.png" alt="Logo Ma'had">
-      <h1 style="margin:0;">REKAP PENYELESAIAN MATERI AJAR</h1>
+      <h1 style="margin:0;">CONTOH REKAP PENYELESAIAN MATERI</h1>
     </div>
     <p>MA’HAD AL ISLAM DARUSSALAM — PENGKOK, KEDAWUNG, SRAGEN</p>
     <div class="topbar-meta">
@@ -409,6 +437,8 @@ footer {
         target="_blank"
         rel="noopener noreferrer"
       >📍 Google Maps</a>
+      <button type="button" class="secondary" onclick="bagikanAplikasi()">📤 Share Aplikasi</button>
+      <button type="button" id="btnInstallApp" class="gold hidden" onclick="installPWA()">📲 Install HP</button>
       <button type="button" class="secondary" onclick="kembaliKeCover()">Ganti Nama / Halaman Utama</button>
     </div>
   </header>
@@ -608,12 +638,13 @@ footer {
   </main>
 
   <footer>
-    MA’HAD AL ISLAM DARUSSALAM — PENGKOK, KEDAWUNG, SRAGEN
+    Contoh Rekap Penyelesaian Materi — MA’HAD AL ISLAM DARUSSALAM
   </footer>
 </div>
 
 <script>
-// Alamat Google Sheet Anda (gid=1731528289)
+const APP_NAME = "Contoh Rekap Penyelesaian Materi";
+const APP_URL = "https://hadza-huda.github.io/Contoh-rekap-selesai-materi/";
 const SHEET_URL = "https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit?gid=1731528289#gid=1731528289";
 const SHEET_ID = "1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU";
 const SHEET_GID = "1731528289";
@@ -629,6 +660,7 @@ let records = [];
 let guruList = [];
 let adminUnlocked = false;
 let currentGuru = "";
+let deferredInstallPrompt = null;
 
 try {
   records = JSON.parse(localStorage.getItem(KEY) || "[]");
@@ -656,6 +688,42 @@ function saveCache() {
 
 function hasGas() {
   return GAS_URL && GAS_URL.startsWith("https://script.google.com/");
+}
+
+async function bagikanAplikasi() {
+  const shareData = {
+    title: APP_NAME,
+    text: `${APP_NAME} — Ma'had Al-Islam Darussalam`,
+    url: APP_URL
+  };
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+      return;
+    } catch (e) {}
+  }
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(`${APP_NAME}\n${APP_URL}`);
+    alert(`Nama aplikasi (${APP_NAME}) dan tautan berhasil disalin.`);
+  } else {
+    alert(`${APP_NAME}\n${APP_URL}`);
+  }
+}
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  $("btnInstallCover").classList.remove("hidden");
+  $("btnInstallApp").classList.remove("hidden");
+});
+
+async function installPWA() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  $("btnInstallCover").classList.add("hidden");
+  $("btnInstallApp").classList.add("hidden");
 }
 
 async function syncFromSheet() {
