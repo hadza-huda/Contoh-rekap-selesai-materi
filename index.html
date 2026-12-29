@@ -105,7 +105,6 @@
       text-decoration: none;
     }
 
-    /* Baris Nama + Kode di Beranda */
     .home-lookup-row {
       display: grid;
       grid-template-columns: 1.65fr 0.85fr;
@@ -175,7 +174,6 @@
       color: #334155;
     }
 
-    /* Bagian bawah: hanya Buka Sheets, Install Android, Share WhatsApp */
     .landing-footer-actions {
       display: flex;
       gap: 8px;
@@ -308,7 +306,6 @@
     }
     .hint { font-size: 12px; color: var(--muted); }
 
-    /* ===== AUTOCOMPLETE DROPDOWN ===== */
     .autocomplete-wrap { position: relative; }
     .suggestions {
       position: absolute;
@@ -404,7 +401,6 @@
 </head>
 <body>
 
-<!-- ==================== HALAMAN UTAMA ==================== -->
 <section id="landingScreen" class="landing-screen" aria-label="Halaman Utama">
   <div class="landing-card">
     <div class="landing-logo-wrap">
@@ -414,32 +410,15 @@
     <p class="landing-subtitle">Pengkok, Kedawung, Sragen</p>
     <a class="landing-badge" href="https://hadza-huda.github.io/Contoh-rekap-selesai-materi/" target="_blank" rel="noopener">📍 Aplikasi Rekap Materi Ajar</a>
 
-    <!-- Kolom Nama & Kode Ust/ah di Halaman Utama -->
     <div class="home-lookup-row">
       <div class="autocomplete-wrap">
         <label class="home-field-label" for="homeGuru">Nama Ust/ah</label>
-        <input
-          id="homeGuru"
-          class="home-name-input"
-          type="text"
-          value=""
-          placeholder="Ketik 2–3 huruf…"
-          aria-label="Nama Ust/ah"
-          autocomplete="off"
-        >
+        <input id="homeGuru" class="home-name-input" type="text" value="" placeholder="Ketik 2–3 huruf…" aria-label="Nama Ust/ah" autocomplete="off">
         <div id="homeGuruSuggestions" class="suggestions hidden" role="listbox" aria-label="Pilihan Nama Ust/ah"></div>
       </div>
       <div class="autocomplete-wrap">
         <label class="home-field-label" for="homeKode">Kode</label>
-        <input
-          id="homeKode"
-          class="home-name-input"
-          type="text"
-          value=""
-          placeholder="Kode"
-          aria-label="Kode Ust/ah"
-          autocomplete="off"
-        >
+        <input id="homeKode" class="home-name-input" type="text" value="" placeholder="Kode" aria-label="Kode Ust/ah" autocomplete="off">
         <div id="homeKodeSuggestions" class="suggestions hidden" role="listbox" aria-label="Pilihan Kode Ust/ah"></div>
       </div>
     </div>
@@ -461,7 +440,6 @@
   </div>
 </section>
 
-<!-- ==================== HALAMAN FORM & REKAP ==================== -->
 <div id="appScreen" class="hidden">
   <header>
     <div class="head">
@@ -588,6 +566,7 @@
   const SHEET_ID = '1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU';
   const NAMA_SHEET_NAME = 'Nama Ust/ah';
   const MAPEL_KELAS_SHEET_NAME = 'pelajaran dan kelas';
+  const FALLBACK_KELAS = ['7a', '7i', '8', '9a', '9i', '10', '11', '12'];
 
   const landingScreen = document.getElementById('landingScreen');
   const appScreen = document.getElementById('appScreen');
@@ -669,6 +648,20 @@
     window.open('https://wa.me/?text=' + text, '_blank', 'noopener');
   });
 
+  function jsonpRequest(params) {
+    return new Promise((resolve, reject) => {
+      const cb = 'darussalamMeta_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+      const script = document.createElement('script');
+      const timer = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, 12000);
+      function cleanup() { clearTimeout(timer); delete window[cb]; script.remove(); }
+      window[cb] = (res) => { cleanup(); resolve(res); };
+      script.onerror = () => { cleanup(); reject(new Error('JSONP error')); };
+      const qs = new URLSearchParams({ ...params, callback: cb, _: Date.now() });
+      script.src = SCRIPT_URL + '?' + qs.toString();
+      document.head.appendChild(script);
+    });
+  }
+
   function parseCSVRows(text) {
     const rows = [];
     const lines = text.split(/\r?\n/);
@@ -702,7 +695,7 @@
     opt0.textContent = placeholderText;
     selectEl.appendChild(opt0);
 
-    const uniqueVals = [...new Set(values.map(v => v.trim()).filter(Boolean))];
+    const uniqueVals = [...new Set(values.map(v => String(v || '').trim()).filter(Boolean))];
     uniqueVals.forEach(v => {
       const opt = document.createElement('option');
       opt.value = v;
@@ -715,105 +708,104 @@
     }
   }
 
-  async function loadNamaDanKode() {
-    try {
-      const cached = localStorage.getItem('darussalam_ust_bc_v1');
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed) && parsed.length) dataUst = parsed;
+  function applyMasterData(meta) {
+    if (Array.isArray(meta.ustadz) && meta.ustadz.length) {
+      dataUst = meta.ustadz;
+      localStorage.setItem('darussalam_ust_bc_v1', JSON.stringify(dataUst));
+      guruHint.textContent = `Tersedia ${dataUst.length} Ust/ah dari "${NAMA_SHEET_NAME}".`;
+      landingStatus.textContent = `Sinkronisasi: ${dataUst.length} Ust/ah siap.`;
+    }
+
+    const kelasRaw = Array.isArray(meta.kelas) ? meta.kelas : [];
+    const kelasFinal = kelasRaw.length >= 8
+      ? [...new Set(kelasRaw)]
+      : [...new Set([...kelasRaw, ...FALLBACK_KELAS])];
+
+    const pelajaranFinal = Array.isArray(meta.pelajaran) ? [...new Set(meta.pelajaran)] : [];
+    const jamFinal = Array.isArray(meta.jam) ? [...new Set(meta.jam)] : [];
+
+    if (pelajaranFinal.length || kelasFinal.length || jamFinal.length) {
+      localStorage.setItem('darussalam_pkj_v1', JSON.stringify({
+        pelajaran: pelajaranFinal,
+        kelas: kelasFinal,
+        jam: jamFinal
+      }));
+      if (pelajaranFinal.length) {
+        populateSelect(mapelSelect, pelajaranFinal, 'Pilih mata pelajaran');
+        mapelHint.textContent = `${pelajaranFinal.length} pelajaran dari sheet "${MAPEL_KELAS_SHEET_NAME}".`;
       }
-    } catch (_) {}
-
-    try {
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(NAMA_SHEET_NAME)}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const csv = await res.text();
-      const rows = parseCSVRows(csv);
-
-      const list = [];
-      for (const cols of rows) {
-        const nama = (cols[1] || '').trim();
-        const kode = (cols[2] || '').trim();
-        if (!nama && !kode) continue;
-        if (nama.toLowerCase() === 'nama' && kode.toLowerCase() === 'kode') continue;
-        if (nama) list.push({ nama, kode });
+      populateSelect(kelasSelect, kelasFinal, 'Pilih kelas / jenjang');
+      kelasHint.textContent = `${kelasFinal.length} kelas tersedia.`;
+      if (jamFinal.length) {
+        populateSelect(jamSelect, jamFinal, 'Pilih jam pelajaran');
+        jamHint.textContent = `${jamFinal.length} jam pelajaran dari sheet "${MAPEL_KELAS_SHEET_NAME}".`;
       }
+    }
+  }
 
-      if (list.length > 0) {
-        dataUst = list;
-        localStorage.setItem('darussalam_ust_bc_v1', JSON.stringify(dataUst));
-        guruHint.textContent = `Tersedia ${dataUst.length} Ust/ah dari "${NAMA_SHEET_NAME}".`;
-        landingStatus.textContent = `Sinkronisasi: ${dataUst.length} Ust/ah siap.`;
+  async function loadAllMasterData() {
+    // 1. Tampilkan cache / fallback langsung
+    try {
+      const cachedUst = JSON.parse(localStorage.getItem('darussalam_ust_bc_v1') || '[]');
+      if (Array.isArray(cachedUst) && cachedUst.length) dataUst = cachedUst;
+      const cachedPkj = JSON.parse(localStorage.getItem('darussalam_pkj_v1') || 'null');
+      if (cachedPkj) {
+        applyMasterData(cachedPkj);
+      } else {
+        populateSelect(kelasSelect, FALLBACK_KELAS, 'Pilih kelas / jenjang');
+      }
+    } catch (_) {
+      populateSelect(kelasSelect, FALLBACK_KELAS, 'Pilih kelas / jenjang');
+    }
+
+    // 2. Utamakan Apps Script action=meta (getDisplayValues -> 7a, 7i, 9a aman)
+    try {
+      const meta = await jsonpRequest({ action: 'meta' });
+      if (meta && meta.success) {
+        applyMasterData(meta);
         return;
       }
     } catch (_) {}
 
-    if (dataUst.length > 0) {
-      guruHint.textContent = `Menggunakan cache (${dataUst.length} data).`;
-    } else {
-      guruHint.textContent = `Pastikan sheet "${NAMA_SHEET_NAME}" memiliki Nama (B) & Kode (C).`;
-    }
-  }
-
-  async function loadPelajaranKelasJam() {
+    // 3. Fallback gviz CSV jika Apps Script belum di-update
     try {
-      const cached = localStorage.getItem('darussalam_pkj_v1');
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (parsed) {
-          populateSelect(mapelSelect, parsed.pelajaran || [], 'Pilih mata pelajaran');
-          populateSelect(kelasSelect, parsed.kelas || [], 'Pilih kelas / jenjang');
-          populateSelect(jamSelect, parsed.jam || [], 'Pilih jam pelajaran');
+      const urlUst = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(NAMA_SHEET_NAME)}&_=${Date.now()}`;
+      const resUst = await fetch(urlUst, { cache: 'no-store' });
+      if (resUst.ok) {
+        const rows = parseCSVRows(await resUst.text());
+        const list = rows.map((cols, idx) => {
+          const nama = (cols[1] || '').trim();
+          const kode = (cols[2] || '').trim();
+          if (idx === 0 && nama.toLowerCase() === 'nama' && kode.toLowerCase() === 'kode') return null;
+          return nama ? { nama, kode } : null;
+        }).filter(Boolean);
+        if (list.length) {
+          dataUst = list;
+          localStorage.setItem('darussalam_ust_bc_v1', JSON.stringify(dataUst));
+          guruHint.textContent = `Tersedia ${dataUst.length} Ust/ah dari "${NAMA_SHEET_NAME}".`;
+          landingStatus.textContent = `Sinkronisasi: ${dataUst.length} Ust/ah siap.`;
         }
       }
     } catch (_) {}
 
     try {
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(MAPEL_KELAS_SHEET_NAME)}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const csv = await res.text();
-      const rows = parseCSVRows(csv);
-
-      const pelajaran = [];
-      const kelas = [];
-      const jam = [];
-
-      rows.forEach((cols, idx) => {
-        const a = (cols[0] || '').trim();
-        const b = (cols[1] || '').trim();
-        const c = (cols[2] || '').trim();
-
-        const isHeader = idx === 0 || (
-          a.toLowerCase() === 'pelajaran' &&
-          b.toLowerCase() === 'kelas' &&
-          c.toLowerCase().includes('jam')
-        );
-        if (isHeader) return;
-
-        if (a) pelajaran.push(a);
-        if (b) kelas.push(b);
-        if (c) jam.push(c);
-      });
-
-      if (pelajaran.length || kelas.length || jam.length) {
-        const payload = { pelajaran, kelas, jam };
-        localStorage.setItem('darussalam_pkj_v1', JSON.stringify(payload));
-        populateSelect(mapelSelect, pelajaran, 'Pilih mata pelajaran');
-        populateSelect(kelasSelect, kelas, 'Pilih kelas / jenjang');
-        populateSelect(jamSelect, jam, 'Pilih jam pelajaran');
-
-        mapelHint.textContent = `${[...new Set(pelajaran)].length} pelajaran dari sheet "${MAPEL_KELAS_SHEET_NAME}".`;
-        kelasHint.textContent = `${[...new Set(kelas)].length} kelas dari sheet "${MAPEL_KELAS_SHEET_NAME}".`;
-        jamHint.textContent = `${[...new Set(jam)].length} jam pelajaran dari sheet "${MAPEL_KELAS_SHEET_NAME}".`;
-        return;
+      const urlPkj = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(MAPEL_KELAS_SHEET_NAME)}&_=${Date.now()}`;
+      const resPkj = await fetch(urlPkj, { cache: 'no-store' });
+      if (resPkj.ok) {
+        const rows = parseCSVRows(await resPkj.text());
+        const pelajaran = [], kelas = [], jam = [];
+        rows.forEach((cols, idx) => {
+          const a = (cols[0] || '').trim();
+          const b = (cols[1] || '').trim();
+          const c = (cols[2] || '').trim();
+          if (idx === 0 || (a.toLowerCase() === 'pelajaran' && b.toLowerCase() === 'kelas')) return;
+          if (a) pelajaran.push(a);
+          if (b) kelas.push(b);
+          if (c) jam.push(c);
+        });
+        applyMasterData({ pelajaran, kelas, jam });
       }
     } catch (_) {}
-
-    mapelHint.textContent = `Periksa akses sheet "${MAPEL_KELAS_SHEET_NAME}" (kolom A).`;
-    kelasHint.textContent = `Periksa akses sheet "${MAPEL_KELAS_SHEET_NAME}" (kolom B).`;
-    jamHint.textContent = `Periksa akses sheet "${MAPEL_KELAS_SHEET_NAME}" (kolom C).`;
   }
 
   function syncByNama(namaVal, targetNameEl, targetKodeEl) {
@@ -972,22 +964,7 @@
   });
 
   function sendToAppsScript(data) {
-    return new Promise((resolve, reject) => {
-      const callbackName = 'darussalamCallback_' + Date.now() + '_' + Math.random().toString(36).slice(2);
-      const script = document.createElement('script');
-      const timeout = setTimeout(() => finish(new Error('Waktu tunggu habis. Periksa URL Web App dan deployment Apps Script.')), 20000);
-      function finish(err, result) {
-        clearTimeout(timeout);
-        delete window[callbackName];
-        script.remove();
-        if (err) reject(err); else resolve(result);
-      }
-      window[callbackName] = (result) => finish(null, result);
-      script.onerror = () => finish(new Error('Tidak dapat menghubungi Google Apps Script. Periksa URL /exec, izin akses Anyone, dan koneksi internet.'));
-      const params = new URLSearchParams({ ...data, action: 'submit', callback: callbackName });
-      script.src = SCRIPT_URL + '?' + params.toString();
-      document.head.appendChild(script);
-    });
+    return jsonpRequest({ ...data, action: 'submit' });
   }
 
   form.addEventListener('submit', async (e) => {
@@ -1036,8 +1013,7 @@
     }
   });
 
-  loadNamaDanKode();
-  loadPelajaranKelasJam();
+  loadAllMasterData();
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW gagal:', err)));
