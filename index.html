@@ -14,7 +14,6 @@
     :root {
       --green: #14532d;
       --green2: #166534;
-      --green-soft: #ecfdf3;
       --gold: #b45309;
       --bg: #f3f6f3;
       --line: #dce5dc;
@@ -89,22 +88,35 @@
       color: var(--green);
       font-size: 12.5px;
       font-weight: 650;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       text-decoration: none;
     }
-    .btn-bismillah {
+
+    /* Kolom Nama di Halaman Utama (pengganti tombol Bismillah) */
+    .home-name-box {
+      position: relative;
+      width: 100%;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .home-name-input {
       width: 100%;
       padding: 13px 16px;
       border-radius: 12px;
       border: 1.5px solid #1e293b;
-      background: #b9d1fb;
+      background: #ffffff;
       color: #0f172a;
-      font-size: 16px;
-      font-weight: 750;
-      cursor: pointer;
-      margin-bottom: 12px;
+      font-size: 15.5px;
+      font-weight: 650;
+      text-align: center;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
+    .home-name-input:focus {
+      outline: 3px solid rgba(22, 163, 74, 0.25);
+      border-color: var(--green);
+      text-align: left;
+    }
+
     .landing-note {
       font-size: 12.5px;
       color: #475569;
@@ -158,14 +170,8 @@
       align-items: center;
       gap: 5px;
     }
-    .btn-admin {
-      background: var(--green);
-      color: #fff;
-    }
-    .btn-install {
-      background: #ca9a24;
-      color: #fff;
-    }
+    .btn-admin { background: var(--green); color: #fff; }
+    .btn-install { background: #ca9a24; color: #fff; }
     .landing-divider {
       border: 0;
       border-top: 1px dashed #cbd5e1;
@@ -183,16 +189,8 @@
       cursor: pointer;
       margin-bottom: 10px;
     }
-    .btn-wa {
-      background: #16a34a;
-      color: #fff;
-      border: 0;
-    }
-    .btn-copy {
-      background: #f8fafc;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-    }
+    .btn-wa { background: #16a34a; color: #fff; border: 0; }
+    .btn-copy { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; }
     .landing-status {
       margin-top: 10px;
       font-size: 12px;
@@ -227,15 +225,8 @@
       text-transform: uppercase;
       opacity: 0.9;
     }
-    header h1 {
-      font-size: clamp(19px, 4.5vw, 26px);
-      margin: 4px 0 2px;
-    }
-    header p {
-      margin: 0;
-      opacity: 0.9;
-      font-size: 13px;
-    }
+    header h1 { font-size: clamp(19px, 4.5vw, 26px); margin: 4px 0 2px; }
+    header p { margin: 0; opacity: 0.9; font-size: 13px; }
     .btn-back-home {
       margin-left: auto;
       border: 1px solid rgba(255,255,255,0.4);
@@ -260,11 +251,7 @@
       padding: 20px;
       box-shadow: 0 8px 24px #173b1c0c;
     }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
     .tab {
       border: 1px solid var(--line);
       background: #fff;
@@ -274,27 +261,10 @@
       font-weight: 650;
       cursor: pointer;
     }
-    .tab.active {
-      background: var(--green);
-      color: white;
-      border-color: var(--green);
-    }
-    .intro {
-      font-size: 14px;
-      color: var(--muted);
-      margin: 0 0 18px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      position: relative;
-    }
+    .tab.active { background: var(--green); color: white; border-color: var(--green); }
+    .intro { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; position: relative; }
     .wide { grid-column: 1 / -1; }
     label { font-size: 13px; font-weight: 650; }
     input, select, textarea {
@@ -325,10 +295,11 @@
       background: #fff;
       border: 1px solid #cbd5cc;
       border-radius: 12px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
       max-height: 210px;
       overflow-y: auto;
-      z-index: 50;
+      z-index: 60;
+      text-align: left;
     }
     .suggestion-item {
       padding: 10px 12px;
@@ -337,8 +308,7 @@
       border-bottom: 1px solid #f1f5f9;
     }
     .suggestion-item:last-child { border-bottom: 0; }
-    .suggestion-item:hover,
-    .suggestion-item.active {
+    .suggestion-item:hover {
       background: #ecfdf3;
       color: var(--green);
       font-weight: 650;
@@ -349,13 +319,7 @@
       color: var(--muted);
     }
 
-    .actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
     .submit {
       border: 0;
       background: var(--green);
@@ -374,13 +338,7 @@
       border-radius: 10px;
       cursor: pointer;
     }
-    .status {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      display: none;
-    }
+    .status { margin-top: 14px; padding: 12px; border-radius: 10px; font-size: 14px; display: none; }
     .status.show { display: block; }
     .status.info { background: #eff6ff; color: #1e40af; }
     .status.ok { background: #ecfdf3; color: #166534; }
@@ -394,12 +352,7 @@
       font-size: 14px;
     }
     .linkbox a { color: var(--green2); font-weight: 650; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      padding: 18px;
-    }
+    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 18px; }
     @media (max-width: 600px) {
       .grid { grid-template-columns: 1fr; }
       .panel { padding: 16px; }
@@ -420,8 +373,21 @@
     <p class="landing-subtitle">Pengkok, Kedawung, Sragen</p>
     <a class="landing-badge" href="https://maps.google.com/?q=Pengkok,+Kedawung,+Sragen" target="_blank" rel="noopener">📍 Aplikasi Rekap Materi Ajar</a>
 
-    <button type="button" class="btn-bismillah" id="btnStartApp">Bismillah</button>
-    <p class="landing-note">Pilih menu di bawah untuk mulai menggunakan aplikasi</p>
+    <!-- Kolom Nama Ust/Ustadzah (pengganti tombol Bismillah) -->
+    <div class="home-name-box autocomplete-wrap">
+      <input
+        id="homeGuru"
+        class="home-name-input"
+        type="text"
+        value=""
+        placeholder=""
+        aria-label="Nama Ust/Ustadzah"
+        autocomplete="off"
+      >
+      <div id="homeGuruSuggestions" class="suggestions hidden" role="listbox" aria-label="Pilihan Nama Ust/ah"></div>
+    </div>
+
+    <p class="landing-note">Ketik 2–3 huruf nama Ust/ah di kolom atas untuk memilih</p>
 
     <div class="landing-grid-2">
       <button type="button" class="btn-choice btn-input" id="btnGoInput">📝 INPUT MATERI</button>
@@ -549,6 +515,9 @@
   const appScreen = document.getElementById('appScreen');
   const landingStatus = document.getElementById('landingStatus');
 
+  const homeGuruInput = document.getElementById('homeGuru');
+  const homeGuruSuggestions = document.getElementById('homeGuruSuggestions');
+
   const form = document.getElementById('materiForm');
   const guruInput = document.getElementById('guru');
   const guruSuggestions = document.getElementById('guruSuggestions');
@@ -567,14 +536,13 @@
 
   // ===== NAVIGASI BERANDA <-> APLIKASI =====
   function openApp(tab = 'input') {
+    if (homeGuruInput.value.trim()) {
+      guruInput.value = homeGuruInput.value.trim();
+    }
     landingScreen.classList.add('hidden');
     appScreen.classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (tab === 'sheet') {
-      showTab('sheet');
-    } else {
-      showTab('input');
-    }
+    showTab(tab === 'sheet' ? 'sheet' : 'input');
   }
   function openHome() {
     appScreen.classList.add('hidden');
@@ -589,7 +557,6 @@
     document.getElementById('tabSheet').classList.toggle('active', !isInput);
   }
 
-  document.getElementById('btnStartApp').addEventListener('click', () => openApp('input'));
   document.getElementById('btnGoInput').addEventListener('click', () => openApp('input'));
   document.getElementById('btnGoRekap').addEventListener('click', () => openApp('sheet'));
   document.getElementById('btnBackHome').addEventListener('click', openHome);
@@ -666,20 +633,16 @@
       const cached = localStorage.getItem('darussalam_nama_ust');
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed) && parsed.length) {
-          daftarNama = parsed;
-        }
+        if (Array.isArray(parsed) && parsed.length) daftarNama = parsed;
       }
     } catch (_) {}
 
-    // Ambil langsung via Google Sheets gviz CSV endpoint (tidak perlu ubah Code.gs)
     try {
       const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(NAMA_SHEET_NAME)}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const csv = await res.text();
       const rawNames = parseCSV(csv);
-      // Hapus baris header umum jika ada
       const cleaned = rawNames.filter((n, idx) => {
         const low = n.toLowerCase();
         if (idx === 0 && (low === 'nama' || low.includes('nama ust') || low === 'nama guru')) return false;
@@ -703,44 +666,57 @@
     }
   }
 
-  // ===== AUTOCOMPLETE SAAT KETIK 2-3 HURUF =====
-  function renderSuggestions(query) {
-    const q = query.trim().toLowerCase();
-    if (q.length < 2) {
-      guruSuggestions.classList.add('hidden');
-      guruSuggestions.innerHTML = '';
-      return;
-    }
-    const matches = daftarNama.filter(nama => nama.toLowerCase().includes(q)).slice(0, 12);
-    guruSuggestions.innerHTML = '';
-    if (matches.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'suggestion-empty';
-      empty.textContent = 'Nama tidak ditemukan di daftar. Anda tetap bisa mengetik manual.';
-      guruSuggestions.appendChild(empty);
-    } else {
-      matches.forEach(nama => {
-        const item = document.createElement('div');
-        item.className = 'suggestion-item';
-        item.setAttribute('role', 'option');
-        item.textContent = nama;
-        item.addEventListener('mousedown', (e) => {
-          e.preventDefault();
-          guruInput.value = nama;
-          guruSuggestions.classList.add('hidden');
+  // ===== AUTOCOMPLETE SAAT KETIK 2-3 HURUF (BERANDA & FORM) =====
+  function attachAutocomplete(inputEl, boxEl, onSelectExtra) {
+    function render(query) {
+      const q = query.trim().toLowerCase();
+      if (q.length < 2) {
+        boxEl.classList.add('hidden');
+        boxEl.innerHTML = '';
+        return;
+      }
+      const matches = daftarNama.filter(nama => nama.toLowerCase().includes(q)).slice(0, 12);
+      boxEl.innerHTML = '';
+      if (matches.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'suggestion-empty';
+        empty.textContent = 'Nama tidak ditemukan di daftar. Anda tetap bisa mengetik manual.';
+        boxEl.appendChild(empty);
+      } else {
+        matches.forEach(nama => {
+          const item = document.createElement('div');
+          item.className = 'suggestion-item';
+          item.setAttribute('role', 'option');
+          item.textContent = nama;
+          item.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            inputEl.value = nama;
+            boxEl.classList.add('hidden');
+            if (typeof onSelectExtra === 'function') onSelectExtra(nama);
+          });
+          boxEl.appendChild(item);
         });
-        guruSuggestions.appendChild(item);
-      });
+      }
+      boxEl.classList.remove('hidden');
     }
-    guruSuggestions.classList.remove('hidden');
+
+    inputEl.addEventListener('input', () => render(inputEl.value));
+    inputEl.addEventListener('focus', () => {
+      if (inputEl.value.trim().length >= 2) render(inputEl.value);
+    });
   }
 
-  guruInput.addEventListener('input', () => renderSuggestions(guruInput.value));
-  guruInput.addEventListener('focus', () => {
-    if (guruInput.value.trim().length >= 2) renderSuggestions(guruInput.value);
+  attachAutocomplete(homeGuruInput, homeGuruSuggestions, (nama) => {
+    guruInput.value = nama;
+    openApp('input');
   });
+  attachAutocomplete(guruInput, guruSuggestions, (nama) => {
+    homeGuruInput.value = nama;
+  });
+
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.autocomplete-wrap')) {
+      homeGuruSuggestions.classList.add('hidden');
       guruSuggestions.classList.add('hidden');
     }
   });
@@ -824,7 +800,6 @@
     }
   });
 
-  // Muat daftar nama saat halaman dibuka
   loadNamaGuru();
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
