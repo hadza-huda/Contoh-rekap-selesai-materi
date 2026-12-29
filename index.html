@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14532d">
   <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darussalam Pengkok, Kedawung, Sragen">
-  <link rel="manifest" href="manifest.json?v=5">
-  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=5">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=5">
-  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=5">
-  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=5">
-  <link rel="apple-touch-icon" href="./favicon.png?v=5">
+  <link rel="manifest" href="manifest.json?v=6">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=6">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=6">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=6">
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=6">
+  <link rel="apple-touch-icon" href="./favicon.png?v=6">
   <title>Rekap Materi Ajar | Ma'had Al Islam Darussalam</title>
   <style>
     :root {
@@ -115,6 +115,7 @@
       text-shadow: 0 0 6px rgba(255, 255, 255, 0.95);
       box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
     }
+    .landing-badge:hover { background: rgba(220, 252, 231, 0.96); }
 
     .home-lookup-row {
       display: grid;
@@ -139,7 +140,7 @@
     }
     .home-name-input {
       width: 100%;
-      padding: 12px 12px;
+      padding: 12px 36px 12px 12px;
       border-radius: 12px;
       border: 1.5px solid #1e293b;
       background: rgba(255, 255, 255, 0.92);
@@ -319,6 +320,34 @@
       background: #fff;
       color: #17231a;
       min-height: 46px;
+    }
+    .clearable-wrap input {
+      padding-right: 38px;
+    }
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.16);
+      color: #334155;
+      font-size: 15px;
+      line-height: 1;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      z-index: 5;
+    }
+    .clear-btn:hover {
+      background: rgba(220, 38, 38, 0.16);
+      color: #991b1b;
     }
     textarea { min-height: 88px; resize: vertical; }
     input:focus, select:focus, textarea:focus {
@@ -512,7 +541,7 @@
     }
 
     @media print {
-      #landingScreen, header .btn-back-home, .tabs, .rekap-toolbar, .linkbox, footer {
+      #landingScreen, header .btn-back-home, .tabs, .rekap-toolbar, .linkbox, footer, .clear-btn {
         display: none !important;
       }
       body, main, .panel {
@@ -543,17 +572,19 @@
     </div>
     <h1 class="landing-title">MA'HAD AL ISLAM<br>DARUSSALAM</h1>
     <p class="landing-subtitle">Pengkok, Kedawung, Sragen, Jawa Tengah</p>
-    <a class="landing-badge" href="https://hadza-huda.github.io/Contoh-rekap-selesai-materi/" target="_blank" rel="noopener">📍 Aplikasi Rekap Materi Ajar</a>
+    <a class="landing-badge" href="https://bit.ly/mahisda" target="_blank" rel="noopener">📍 Google Maps Ma'had (bit.ly/mahisda)</a>
 
     <div class="home-lookup-row">
-      <div class="autocomplete-wrap">
+      <div class="autocomplete-wrap clearable-wrap">
         <label class="home-field-label" for="homeGuru">Nama Ust/ah</label>
         <input id="homeGuru" class="home-name-input" type="text" value="" placeholder="Ketik 2–3 huruf…" aria-label="Nama Ust/ah" autocomplete="off">
+        <button type="button" class="clear-btn hidden" data-clear-for="homeGuru" aria-label="Hapus Nama Ust/ah" title="Hapus">×</button>
         <div id="homeGuruSuggestions" class="suggestions hidden" role="listbox" aria-label="Pilihan Nama Ust/ah"></div>
       </div>
-      <div class="autocomplete-wrap">
+      <div class="autocomplete-wrap clearable-wrap">
         <label class="home-field-label" for="homeKode">Kode</label>
         <input id="homeKode" class="home-name-input" type="text" value="" placeholder="Kode" aria-label="Kode Ust/ah" autocomplete="off">
+        <button type="button" class="clear-btn hidden" data-clear-for="homeKode" aria-label="Hapus Kode Ust/ah" title="Hapus">×</button>
         <div id="homeKodeSuggestions" class="suggestions hidden" role="listbox" aria-label="Pilihan Kode Ust/ah"></div>
       </div>
     </div>
@@ -566,7 +597,7 @@
     </div>
 
     <div class="landing-footer-actions">
-      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU" target="_blank" rel="noopener">🔒 Buka Sheets</a>
+      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">🔒 Buka Sheets</a>
       <button type="button" class="btn-pill btn-install" id="btnInstallApp">📲 Install Android</button>
       <button type="button" class="btn-pill btn-wa" id="btnShareWa">💬 Share WhatsApp</button>
     </div>
@@ -615,15 +646,17 @@
             <div class="guru-kode-row">
               <div class="field">
                 <label for="guru">Nama Guru *</label>
-                <div class="autocomplete-wrap">
+                <div class="autocomplete-wrap clearable-wrap">
                   <input id="guru" name="namaGuru" type="text" placeholder="Ketik 2–3 huruf nama…" autocomplete="off" required>
+                  <button type="button" class="clear-btn hidden" data-clear-for="guru" aria-label="Hapus Nama Guru" title="Hapus">×</button>
                   <div id="guruSuggestions" class="suggestions hidden" role="listbox" aria-label="Saran Nama Guru"></div>
                 </div>
               </div>
               <div class="field">
                 <label for="kodeGuru">Kode</label>
-                <div class="autocomplete-wrap">
+                <div class="autocomplete-wrap clearable-wrap">
                   <input id="kodeGuru" name="kodeGuru" type="text" placeholder="Kode" autocomplete="off">
+                  <button type="button" class="clear-btn hidden" data-clear-for="kodeGuru" aria-label="Hapus Kode Guru" title="Hapus">×</button>
                   <div id="kodeSuggestions" class="suggestions hidden" role="listbox" aria-label="Saran Kode Guru"></div>
                 </div>
               </div>
@@ -689,7 +722,7 @@
       </form>
       <div class="linkbox">
         Database Google Sheets:
-        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar</a>
+        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar</a>
       </div>
     </section>
 
@@ -703,9 +736,10 @@
           <button type="button" class="mode-btn" id="btnModeUst">Per Ust/ah Tertentu</button>
         </div>
 
-        <div class="autocomplete-wrap hidden" id="rekapFilterWrap">
+        <div class="autocomplete-wrap clearable-wrap hidden" id="rekapFilterWrap">
           <label class="home-field-label" for="rekapGuruFilter">Nama Ust/ah</label>
           <input id="rekapGuruFilter" type="text" placeholder="Ketik 2–3 huruf nama Ust/ah…" autocomplete="off">
+          <button type="button" class="clear-btn hidden" data-clear-for="rekapGuruFilter" aria-label="Hapus Filter Nama Ust/ah" title="Hapus">×</button>
           <div id="rekapGuruSuggestions" class="suggestions hidden" role="listbox" aria-label="Saran Nama Ust/ah Rekapan"></div>
         </div>
 
@@ -718,7 +752,7 @@
 
       <div class="rekap-meta">
         <span id="rekapSummary">Memuat data rekapan…</span>
-        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
+        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
       </div>
 
       <div class="table-wrap">
@@ -798,6 +832,56 @@
 
   document.getElementById('tanggal').value = new Date().toLocaleDateString('en-CA');
 
+  function syncClearButtons() {
+    document.querySelectorAll('.clear-btn').forEach(btn => {
+      const targetId = btn.getAttribute('data-clear-for');
+      const input = document.getElementById(targetId);
+      if (!input) return;
+      const hasVal = input.value.trim().length > 0;
+      btn.classList.toggle('hidden', !hasVal);
+
+      const hasLabel = !!input.closest('.clearable-wrap')?.querySelector('label');
+      if (hasLabel) {
+        const label = input.closest('.clearable-wrap').querySelector('label');
+        const labelHeight = label ? label.offsetHeight + 4 : 18;
+        const inputHeight = input.offsetHeight || 46;
+        btn.style.top = (labelHeight + inputHeight / 2) + 'px';
+      } else {
+        btn.style.top = '50%';
+      }
+    });
+  }
+
+  document.querySelectorAll('.clear-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const targetId = btn.getAttribute('data-clear-for');
+      const input = document.getElementById(targetId);
+      if (!input) return;
+      input.value = '';
+      input.focus();
+
+      if (targetId === 'homeGuru') {
+        guruInput.value = '';
+        homeGuruSuggestions.classList.add('hidden');
+      } else if (targetId === 'homeKode') {
+        kodeInput.value = '';
+        homeKodeSuggestions.classList.add('hidden');
+      } else if (targetId === 'guru') {
+        homeGuruInput.value = '';
+        guruSuggestions.classList.add('hidden');
+      } else if (targetId === 'kodeGuru') {
+        homeKodeInput.value = '';
+        kodeSuggestions.classList.add('hidden');
+      } else if (targetId === 'rekapGuruFilter') {
+        rekapGuruSuggestions.classList.add('hidden');
+        renderRekapTable();
+      }
+      syncClearButtons();
+    });
+  });
+
   function openApp(tab = 'input') {
     const namaHome = homeGuruInput.value.trim();
     const kodeHome = homeKodeInput.value.trim();
@@ -815,11 +899,13 @@
       }
       loadRekapData();
     }
+    syncClearButtons();
   }
   function openHome() {
     appScreen.classList.add('hidden');
     landingScreen.classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    syncClearButtons();
   }
   function showTab(tab) {
     const isInput = tab === 'input';
@@ -828,6 +914,7 @@
     document.getElementById('tabInput').classList.toggle('active', isInput);
     document.getElementById('tabSheet').classList.toggle('active', !isInput);
     if (!isInput) loadRekapData();
+    syncClearButtons();
   }
 
   document.getElementById('btnGoInput').addEventListener('click', () => openApp('input'));
@@ -1175,6 +1262,7 @@
       rekapGuruSuggestions.classList.add('hidden');
     }
     renderRekapTable();
+    syncClearButtons();
   }
 
   btnModeAll.addEventListener('click', () => setRekapMode('all'));
@@ -1245,6 +1333,7 @@
       homeKodeInput.value = found.kode;
       guruInput.value = found.nama;
       kodeInput.value = found.kode;
+      syncClearButtons();
     }
   }
 
@@ -1256,6 +1345,7 @@
       homeKodeInput.value = found.kode;
       guruInput.value = found.nama;
       kodeInput.value = found.kode;
+      syncClearButtons();
     }
   }
 
@@ -1294,6 +1384,7 @@
               }
             }
             boxEl.classList.add('hidden');
+            syncClearButtons();
             if (goToFormOnPick) openApp('input');
             if (filterRekapOnPick) renderRekapTable();
           });
@@ -1304,6 +1395,7 @@
     }
 
     inputEl.addEventListener('input', () => {
+      syncClearButtons();
       render(inputEl.value);
       if (filterRekapOnPick) {
         renderRekapTable();
@@ -1312,6 +1404,7 @@
       }
     });
     inputEl.addEventListener('focus', () => {
+      syncClearButtons();
       if (inputEl.value.trim().length >= 2) render(inputEl.value);
     });
   }
@@ -1346,6 +1439,7 @@
             homeGuruInput.value = item.nama;
             guruInput.value = item.nama;
             boxEl.classList.add('hidden');
+            syncClearButtons();
             if (goToFormOnPick) openApp('input');
           });
           boxEl.appendChild(el);
@@ -1355,10 +1449,12 @@
     }
 
     inputEl.addEventListener('input', () => {
+      syncClearButtons();
       render(inputEl.value);
       syncByKode(inputEl.value, pairedNamaEl, inputEl);
     });
     inputEl.addEventListener('focus', () => {
+      syncClearButtons();
       if (inputEl.value.trim().length >= 1) render(inputEl.value);
     });
   }
@@ -1399,6 +1495,7 @@
       guruSuggestions.classList.add('hidden');
       kodeSuggestions.classList.add('hidden');
       msg.className = 'status';
+      syncClearButtons();
     }, 0);
   });
 
@@ -1452,6 +1549,8 @@
     }
   });
 
+  window.addEventListener('resize', syncClearButtons);
+  syncClearButtons();
   loadAllMasterData();
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
