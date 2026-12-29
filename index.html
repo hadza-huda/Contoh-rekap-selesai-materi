@@ -152,38 +152,19 @@ body {
   padding: 4px 2px;
   outline: none;
 }
-.auth-hint {
-  font-size: 12px;
-  color: #334155;
-  margin: 0 0 8px;
-  font-weight: 600;
-}
-.auth-btn-row {
-  display: flex;
-  gap: 8px;
-}
-.btn-auth {
-  flex: 1;
-  padding: 12px 10px;
+.btn-enter-main {
+  width: 100%;
+  padding: 13px 14px;
   margin: 0;
-  border: 2px solid #475569;
-  border-radius: 6px;
-  font-size: 13.5px;
+  border: 2px solid #14532d;
+  border-radius: 8px;
+  background: #14532d;
+  color: #fff;
+  font-size: 14.5px;
   font-weight: bold;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
 }
-.btn-daftar {
-  background: #fef9c3;
-  color: #713f12;
-}
-.btn-masuk {
-  background: #dcfce7;
-  color: #14532d;
-}
-.btn-auth:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
+.btn-enter-main:hover { background: #166534; }
 .cover-actions {
   display: flex;
   flex-wrap: wrap;
@@ -466,12 +447,7 @@ footer {
         </select>
       </div>
 
-      <p id="authHint" class="auth-hint">Belum terdaftar — gunakan tombol Daftar</p>
-
-      <div class="auth-btn-row">
-        <button type="button" id="btnDaftar" class="btn-auth btn-daftar">📝 DAFTAR</button>
-        <button type="button" id="btnMasuk" class="btn-auth btn-masuk" disabled>➡️ MASUK</button>
-      </div>
+      <button type="button" id="btnMasukAplikasi" class="btn-enter-main">🚀 MASUK KE APLIKASI</button>
 
       <div class="cover-actions">
         <button type="button" id="btnBukaAdminCover" class="btn-admin-cover">🔒 Tab Admin</button>
@@ -771,32 +747,9 @@ function hasGas() {
   return GAS_URL && GAS_URL.startsWith("https://script.google.com/");
 }
 
-function isRegisteredGuru(nama) {
-  const clean = (nama || "").trim().toLowerCase();
-  if (!clean) return false;
-  const inList = guruList.some(n => String(n).trim().toLowerCase() === clean);
-  const inRecords = records.some(r => String(r.guru || "").trim().toLowerCase() === clean);
-  return inList || inRecords;
-}
-
-function refreshAuthButtons() {
+function syncClearBtn() {
   const nama = $("coverNama").value.trim();
-  const registered = isRegisteredGuru(nama);
   $("btnClearNama").style.display = nama ? "flex" : "none";
-
-  if (!nama) {
-    $("authHint").textContent = "Belum terdaftar — gunakan tombol Daftar";
-    $("btnDaftar").disabled = false;
-    $("btnMasuk").disabled = guruList.length === 0;
-  } else if (registered) {
-    $("authHint").textContent = "Nama sudah terdaftar & tersimpan — silakan Masuk";
-    $("btnDaftar").disabled = true;
-    $("btnMasuk").disabled = false;
-  } else {
-    $("authHint").textContent = "Nama baru — silakan Daftar untuk menyimpan";
-    $("btnDaftar").disabled = false;
-    $("btnMasuk").disabled = true;
-  }
 }
 
 async function bagikanAplikasi() {
@@ -861,7 +814,7 @@ async function fetchWithTimeout(url, ms = 6000) {
 async function syncFromSheet() {
   if (!hasGas()) {
     $("syncStatus").textContent = `Cache lokal aktif (Sheet ${SHEET_GID})`;
-    refreshAuthButtons();
+    syncClearBtn();
     return;
   }
   try {
@@ -900,7 +853,7 @@ async function syncFromSheet() {
   } catch (err) {
     $("syncStatus").textContent = "Gagal sync / waktu habis — cache lokal aktif";
   }
-  refreshAuthButtons();
+  syncClearBtn();
 }
 
 async function postToSheet(payload) {
@@ -937,18 +890,18 @@ function renderGuruOptions() {
   $("savedSelectWrap").classList.toggle("hidden", guruList.length === 0);
 }
 
-$("coverNama").addEventListener("input", refreshAuthButtons);
+$("coverNama").addEventListener("input", syncClearBtn);
 $("btnClearNama").addEventListener("click", () => {
   $("coverNama").value = "";
   $("savedNamaSelect").value = "";
-  refreshAuthButtons();
+  syncClearBtn();
   $("coverNama").focus();
 });
 
 $("savedNamaSelect").addEventListener("change", () => {
   if ($("savedNamaSelect").value) {
     $("coverNama").value = $("savedNamaSelect").value;
-    refreshAuthButtons();
+    syncClearBtn();
   }
 });
 
@@ -961,28 +914,13 @@ function bukaAppScreen(nama, bukaAdmin = false) {
   pindahTab(bukaAdmin ? "admin" : "input");
 }
 
-$("btnDaftar").addEventListener("click", async () => {
-  const nama = $("coverNama").value.trim();
-  if (!nama) {
-    alert("Silakan tulis nama asatidz untuk mendaftar.");
-    $("coverNama").focus();
-    return;
-  }
-  if (!isRegisteredGuru(nama)) {
+$("btnMasukAplikasi").addEventListener("click", async () => {
+  const nama = ($("coverNama").value || $("savedNamaSelect").value || "").trim();
+  if (nama && !guruList.some(n => String(n).trim().toLowerCase() === nama.toLowerCase())) {
     guruList.unshift(nama);
     saveCache();
     renderGuruOptions();
     await postToSheet({ action: "saveGuru", nama });
-  }
-  refreshAuthButtons();
-  bukaAppScreen(nama, false);
-});
-
-$("btnMasuk").addEventListener("click", () => {
-  const nama = ($("coverNama").value || $("savedNamaSelect").value || "").trim();
-  if (!nama || !isRegisteredGuru(nama)) {
-    alert("Nama belum terdaftar. Silakan klik DAFTAR terlebih dahulu.");
-    return;
   }
   bukaAppScreen(nama, false);
 });
@@ -1000,7 +938,7 @@ function kembaliKeCover() {
   $("cover-screen").style.display = "flex";
   $("coverNama").value = currentGuru;
   renderGuruOptions();
-  refreshAuthButtons();
+  syncClearBtn();
 }
 
 function pindahTab(tab) {
@@ -1214,7 +1152,7 @@ async function hapusSemua() {
 }
 
 renderGuruOptions();
-refreshAuthButtons();
+syncClearBtn();
 syncFromSheet();
 
 if ("serviceWorker" in navigator) {
