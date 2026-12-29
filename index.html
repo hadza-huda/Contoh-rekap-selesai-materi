@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14532d">
   <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darussalam Pengkok, Kedawung, Sragen">
-  <link rel="manifest" href="manifest.json?v=4">
-  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=4">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=4">
-  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=4">
-  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=4">
-  <link rel="apple-touch-icon" href="./favicon.png?v=4">
+  <link rel="manifest" href="manifest.json?v=5">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=5">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=5">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=5">
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=5">
+  <link rel="apple-touch-icon" href="./favicon.png?v=5">
   <title>Rekap Materi Ajar | Ma'had Al Islam Darussalam</title>
   <style>
     :root {
@@ -566,7 +566,7 @@
     </div>
 
     <div class="landing-footer-actions">
-      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">🔒 Buka Sheets</a>
+      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU" target="_blank" rel="noopener">🔒 Buka Sheets</a>
       <button type="button" class="btn-pill btn-install" id="btnInstallApp">📲 Install Android</button>
       <button type="button" class="btn-pill btn-wa" id="btnShareWa">💬 Share WhatsApp</button>
     </div>
@@ -689,7 +689,7 @@
       </form>
       <div class="linkbox">
         Database Google Sheets:
-        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar</a>
+        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar</a>
       </div>
     </section>
 
@@ -718,7 +718,7 @@
 
       <div class="rekap-meta">
         <span id="rekapSummary">Memuat data rekapan…</span>
-        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
+        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
       </div>
 
       <div class="table-wrap">
@@ -1032,24 +1032,36 @@
     return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v || '').trim());
   }
 
-  function pickByKeys(obj, keys) {
-    for (const k of keys) {
-      if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') {
-        return String(obj[k]).trim();
-      }
-    }
-    return '';
-  }
-
   function normalizeRekapRow(r) {
-    const namaGuru = pickByKeys(r, ['namaGuru', 'Nama Guru', 'Nama Ust/ah', 'Nama']);
-    const kodeGuru = pickByKeys(r, ['kodeGuru', 'Kode Guru', 'Kode']);
-    const mapel = pickByKeys(r, ['mataPelajaran', 'Mata Pelajaran', 'Pelajaran', 'Mapel']);
-    const kelas = pickByKeys(r, ['kelasJenjang', 'Kelas / Jenjang', 'Kelas']);
-    const status = pickByKeys(r, ['status', 'Status Materi', 'Status']);
-    let belum = pickByKeys(r, ['materiBelumSelesai', 'Materi Belum Selesai', 'Belum Selesai']);
+    const lowerMap = {};
+    Object.keys(r || {}).forEach(k => {
+      lowerMap[String(k).trim().toLowerCase()] = r[k];
+    });
+    const pick = (keys) => {
+      for (const k of keys) {
+        const v = lowerMap[k.toLowerCase()];
+        if (v !== undefined && v !== null && String(v).trim() !== '') {
+          return String(v).trim();
+        }
+      }
+      return '';
+    };
+
+    const namaGuru = pick(['namaguru', 'nama guru', 'nama ust/ah', 'nama']);
+    const kodeGuru = pick(['kodeguru', 'kode guru', 'kode']);
+    const mapel = pick(['matapelajaran', 'mata pelajaran', 'pelajaran', 'mapel']);
+    const kelas = pick(['kelasjenjang', 'kelas / jenjang', 'kelas']);
+    const status = pick(['status', 'status materi']);
+    let belum = pick([
+      'materibelumselesai',
+      'materi yang belum selesai',
+      'materi belum selesai',
+      'belum selesai'
+    ]);
     if (isUuidLike(belum)) belum = '';
-    return { namaGuru, kodeGuru, mapel, kelas, status, belum };
+    const alasanVal = pick(['alasan', 'alasan tidak selesai', 'alasan materi tidak selesai']);
+
+    return { namaGuru, kodeGuru, mapel, kelas, status, belum, alasan: alasanVal };
   }
 
   function mapCsvRowsByHeader(rows) {
@@ -1068,7 +1080,7 @@
     const idxMapel = findCol(['mata pelajaran', 'pelajaran', 'mapel'], 6);
     const idxKelas = findCol(['kelas', 'jenjang'], 5);
     const idxStatus = findCol(['status'], 8);
-    const idxBelum = findCol(['materi belum selesai', 'belum selesai'], 11);
+    const idxBelum = findCol(['materi yang belum selesai', 'materi belum selesai', 'belum selesai'], 9);
 
     return rows.slice(1).map(cols => {
       let belum = (cols[idxBelum] || '').trim();
@@ -1079,7 +1091,8 @@
         mapel: (cols[idxMapel] || '').trim(),
         kelas: (cols[idxKelas] || '').trim(),
         status: (cols[idxStatus] || '').trim(),
-        belum
+        belum,
+        alasan: ''
       };
     }).filter(r => r.namaGuru || r.mapel || r.belum);
   }
@@ -1111,6 +1124,7 @@
       const badge = r.status
         ? (isOk ? '<span class="badge-ok">Selesai</span>' : `<span class="badge-no">${escapeHtml(r.status)}</span>`)
         : '-';
+      const belumTeks = r.belum || (String(r.status).toLowerCase() !== 'selesai' ? r.alasan : '') || '-';
 
       return `<tr>
         <td>${i + 1}</td>
@@ -1119,7 +1133,7 @@
         <td>${escapeHtml(r.mapel)}</td>
         <td>${escapeHtml(r.kelas)}</td>
         <td>${badge}</td>
-        <td>${escapeHtml(r.belum || '-')}</td>
+        <td>${escapeHtml(belumTeks)}</td>
       </tr>`;
     }).join('');
   }
@@ -1186,7 +1200,7 @@
         <td>${escapeHtml(r.mapel)}</td>
         <td>${escapeHtml(r.kelas)}</td>
         <td>${escapeHtml(r.status)}</td>
-        <td>${escapeHtml(r.belum)}</td>
+        <td>${escapeHtml(r.belum || r.alasan || '-')}</td>
       </tr>
     `).join('');
 
