@@ -8,8 +8,8 @@
 <title>Rekap Materi Darussalam</title>
 
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./LOGO.png">
+<link rel="apple-touch-icon" href="./LOGO.png">
 
 <style>
 :root {
@@ -26,7 +26,7 @@ body {
   color: #1f2937;
 }
 
-/* ===== TAMPILAN UTAMA / COVER SEPERTI GAMBAR ===== */
+/* ===== HALAMAN UTAMA / COVER (BACKGROUND POLOS + LOGO + TEKS TERPISAH) ===== */
 #cover-screen {
   min-height: 100vh;
   display: flex;
@@ -39,26 +39,70 @@ body {
   position: relative;
   width: 100%;
   max-width: 440px;
-  aspect-ratio: 9 / 15.5;
+  min-height: 700px;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-  background: url('./DEPAN DS.jpg') center / 100% 100% no-repeat;
-}
-.cover-controls {
-  position: absolute;
-  left: 50%;
-  top: 56.5%;
-  transform: translate(-50%, -50%);
-  width: 78%;
+  background: url('./DEPAN DS.jpg') center / cover no-repeat;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  padding: 28px 22px;
 }
+.cover-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 340px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(4px);
+  border: 2px solid rgba(20, 83, 45, 0.25);
+  border-radius: 16px;
+  padding: 20px 18px;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+.cover-logo {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 10px;
+}
+.cover-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #c26d1f;
+  letter-spacing: 0.4px;
+}
+.cover-address {
+  margin: 4px 0 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 0.3px;
+}
+.cover-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f5132;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  padding: 5px 11px;
+  border-radius: 999px;
+  text-decoration: none;
+  margin-bottom: 14px;
+}
+.cover-map-link:hover { background: #bbf7d0; }
+
 .name-box {
   position: relative;
   width: 100%;
+  margin-bottom: 8px;
 }
 .name-box input {
   width: 100%;
@@ -69,12 +113,8 @@ body {
   font-size: 15px;
   font-weight: bold;
   text-align: center;
-  border-radius: 4px;
+  border-radius: 6px;
   outline: none;
-}
-.name-box input::placeholder {
-  color: #1e293b;
-  letter-spacing: 0.5px;
 }
 .clear-btn {
   position: absolute;
@@ -96,10 +136,11 @@ body {
 }
 .saved-select-wrap {
   width: 100%;
-  background: rgba(255, 255, 255, 0.92);
+  background: #ffffff;
   border: 1.5px solid #14532d;
   border-radius: 6px;
   padding: 4px 8px;
+  margin-bottom: 10px;
 }
 .saved-select-wrap select {
   width: 100%;
@@ -112,27 +153,33 @@ body {
   outline: none;
 }
 .btn-masuk {
-  width: 66%;
-  padding: 11px 14px;
-  margin: 2px 0 0;
+  width: 100%;
+  padding: 12px 14px;
+  margin: 0;
   border: 2px solid #475569;
-  border-radius: 4px;
-  background: rgba(206, 240, 174, 0.97);
+  border-radius: 6px;
+  background: rgba(206, 240, 174, 0.98);
   color: #0f172a;
   font-size: 14px;
   font-weight: bold;
   letter-spacing: 0.5px;
 }
 .btn-admin-cover {
-  margin-top: 2px;
-  padding: 6px 12px;
+  margin-top: 10px;
+  padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(20, 83, 45, 0.92);
+  background: var(--green);
   color: #fff;
   font-size: 12px;
 }
+.sync-status {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: #334155;
+  font-weight: 600;
+}
 
-/* ===== APLIKASI UTAMA ===== */
+/* ===== APLIKASI REKAP ===== */
 #app-screen { display: none; }
 header {
   background: linear-gradient(135deg,#14532d,#166534);
@@ -143,6 +190,20 @@ header {
 }
 header h1 { margin: 0 0 8px; font-size: 22px; }
 header p { margin: 2px 0; font-size: 13px; }
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.header-brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+  padding: 2px;
+}
 .topbar-meta {
   margin-top: 10px;
   display: flex;
@@ -280,18 +341,27 @@ footer {
   .stats { grid-template-columns: 1fr; }
   header h1 { font-size: 20px; }
   main { padding: 10px; }
-  .card { padding: 15px; }
-  .cover-frame { aspect-ratio: 9 / 16; }
+  .cover-frame { min-height: 100vh; border-radius: 0; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- ===== HALAMAN UTAMA (COVER SEPERTI GAMBAR) ===== -->
+<!-- ===== HALAMAN UTAMA ===== -->
 <section id="cover-screen">
   <div class="cover-frame">
-    <div class="cover-controls">
+    <div class="cover-content">
+      <img src="./LOGO.png" alt="Logo Ma'had Al Islam Darussalam" class="cover-logo">
+      <h1 class="cover-title">MA’HAD AL ISLAM DARUSSALAM</h1>
+      <p class="cover-address">PENGKOK, KEDAWUNG, SRAGEN</p>
+      <a
+        class="cover-map-link"
+        href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x2e7a1b620bf242f1:0xb3f37ec9f7cec505?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+        target="_blank"
+        rel="noopener noreferrer"
+      >📍 Lokasi Google Maps</a>
+
       <div class="name-box">
         <input id="coverNama" list="daftarNamaList" placeholder="TULIS NAMA" autocomplete="off">
         <button type="button" id="btnClearNama" class="clear-btn" title="Hapus cepat nama">×</button>
@@ -306,6 +376,7 @@ footer {
 
       <button type="button" id="btnDaftarMasuk" class="btn-masuk">DAFTAR/MASUK</button>
       <button type="button" id="btnBukaAdminCover" class="btn-admin-cover">🔒 Tab Admin</button>
+      <div id="syncStatus" class="sync-status">Sinkronisasi: memuat...</div>
     </div>
   </div>
 </section>
@@ -313,11 +384,20 @@ footer {
 <!-- ===== APLIKASI REKAP ===== -->
 <div id="app-screen">
   <header>
-    <h1>REKAP PENYELESAIAN MATERI AJAR</h1>
-    <p>Ma’had Al-Islam Darussalam</p>
-    <p>Catatan capaian materi pembelajaran</p>
+    <div class="header-brand">
+      <img src="./LOGO.png" alt="Logo Ma'had">
+      <h1 style="margin:0;">REKAP PENYELESAIAN MATERI AJAR</h1>
+    </div>
+    <p>MA’HAD AL ISLAM DARUSSALAM — PENGKOK, KEDAWUNG, SRAGEN</p>
     <div class="topbar-meta">
       <span class="pill" id="badgeGuru">Asatidz: -</span>
+      <a
+        class="pill"
+        style="color:#fff;text-decoration:none;"
+        href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x2e7a1b620bf242f1:0xb3f37ec9f7cec505?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+        target="_blank"
+        rel="noopener noreferrer"
+      >📍 Google Maps</a>
       <button type="button" class="secondary" onclick="kembaliKeCover()">Ganti Nama / Halaman Utama</button>
     </div>
   </header>
@@ -496,7 +576,7 @@ footer {
 
         <section class="card">
           <h2>🗃️ Cadangan dan Pemulihan Data</h2>
-          <p>Data tersimpan di browser perangkat ini. Cadangkan secara berkala agar tidak hilang.</p>
+          <p>Data utama tersimpan di Google Sheet dan di-cache di browser perangkat ini.</p>
           <button class="gold" onclick="exportJSON()">⬇ Cadangkan Data JSON</button>
           <button class="primary" onclick="exportCSV()">⬇ Ekspor Excel / CSV</button>
           <label>Import cadangan JSON</label>
@@ -509,12 +589,14 @@ footer {
   </main>
 
   <footer>
-    Ma’had Al-Islam Darussalam<br>
-    Rekap Penyelesaian Materi Ajar
+    MA’HAD AL ISLAM DARUSSALAM — PENGKOK, KEDAWUNG, SRAGEN
   </footer>
 </div>
 
 <script>
+// Ganti dengan URL Web App Google Apps Script dari Google Sheet Anda
+const GAS_URL = "ISI_URL_WEB_APP_APPS_SCRIPT_ANDA";
+
 const KEY = "rekapDarussalamPWA";
 const KEY_GURU = "rekapDarussalamGuruList";
 const ADMIN_PASS = "12345";
@@ -539,16 +621,74 @@ $("tanggal").value = new Date().toLocaleDateString("en-CA");
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&","<":"<",">":">",'"':""","'":"'"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
 }
 
-function save() {
+function saveCache() {
   localStorage.setItem(KEY, JSON.stringify(records));
+  localStorage.setItem(KEY_GURU, JSON.stringify(guruList));
 }
 
-function saveGuruList() {
-  localStorage.setItem(KEY_GURU, JSON.stringify(guruList));
+function hasGas() {
+  return GAS_URL && GAS_URL.startsWith("https://script.google.com/");
+}
+
+async function syncFromSheet() {
+  if (!hasGas()) {
+    $("syncStatus").textContent = "Mode lokal (isi GAS_URL untuk sync Google Sheet)";
+    return;
+  }
+  try {
+    $("syncStatus").textContent = "Sinkronisasi Google Sheet...";
+    const [resRec, resGuru] = await Promise.all([
+      fetch(`${GAS_URL}?action=list`),
+      fetch(`${GAS_URL}?action=guru`)
+    ]);
+    const dataRec = await resRec.json();
+    const dataGuru = await resGuru.json();
+
+    if (dataRec.ok && Array.isArray(dataRec.records)) {
+      records = dataRec.records.map(r => ({
+        id: String(r.id || Date.now() + Math.random()),
+        tanggal: r.tanggal || "",
+        guru: r.guru || "",
+        kelas: r.kelas || "",
+        mapel: r.mapel || "",
+        jam: r.jam || "",
+        bab: r.bab || "",
+        materi: r.materi || "",
+        status: r.status || "Selesai",
+        alasan: r.alasan || "",
+        sisa: r.sisa || "",
+        tindak: r.tindak_lanjut || r.tindak || "",
+        catatan: r.catatan || ""
+      }));
+    }
+    if (dataGuru.ok && Array.isArray(dataGuru.guruList)) {
+      guruList = Array.from(new Set([...dataGuru.guruList, ...guruList]));
+    }
+    saveCache();
+    renderGuruOptions();
+    if (adminUnlocked) render();
+    $("syncStatus").textContent = "Terhubung ke Google Sheet";
+  } catch (err) {
+    $("syncStatus").textContent = "Offline / cache lokal aktif";
+  }
+}
+
+async function postToSheet(payload) {
+  if (!hasGas()) return;
+  try {
+    await fetch(GAS_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+  } catch (err) {
+    console.warn("Gagal kirim ke Sheet:", err);
+  }
 }
 
 function renderGuruOptions() {
@@ -590,12 +730,13 @@ $("savedNamaSelect").addEventListener("change", () => {
   }
 });
 
-function masukAplikasi(nama, bukaAdmin = false) {
+async function masukAplikasi(nama, bukaAdmin = false) {
   currentGuru = nama;
   if (nama && !guruList.some(n => n.toLowerCase() === nama.toLowerCase())) {
     guruList.unshift(nama);
-    saveGuruList();
+    saveCache();
     renderGuruOptions();
+    await postToSheet({ action: "saveGuru", nama });
   }
   $("badgeGuru").textContent = "Asatidz: " + (nama || "Tamu");
   $("guru").value = nama || "";
@@ -665,7 +806,7 @@ function resetForm() {
   if (currentGuru) $("guru").value = currentGuru;
 }
 
-$("form").addEventListener("submit", function(e) {
+$("form").addEventListener("submit", async function(e) {
   e.preventDefault();
 
   const item = {
@@ -695,7 +836,8 @@ $("form").addEventListener("submit", function(e) {
     records.unshift(item);
   }
 
-  save();
+  saveCache();
+  await postToSheet({ action: "upsert", record: item });
   if (adminUnlocked) render();
   resetForm();
   $("pesan").textContent = "Rekapan berhasil disimpan.";
@@ -711,11 +853,12 @@ function editItem(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function deleteItem(id) {
+async function deleteItem(id) {
   if (!adminUnlocked) return alert("Akses ditolak. Buka Tab Admin dengan password.");
   if (!confirm("Hapus rekapan ini?")) return;
   records = records.filter(r => r.id !== id);
-  save();
+  saveCache();
+  await postToSheet({ action: "delete", id });
   render();
 }
 
@@ -728,9 +871,9 @@ function render() {
   const fs = $("filterStatus").value;
 
   const filtered = records.filter(r =>
-    r.guru.toLowerCase().includes(fg) &&
-    r.kelas.toLowerCase().includes(fk) &&
-    r.mapel.toLowerCase().includes(fm) &&
+    (r.guru || "").toLowerCase().includes(fg) &&
+    (r.kelas || "").toLowerCase().includes(fk) &&
+    (r.mapel || "").toLowerCase().includes(fm) &&
     (!fs || r.status === fs)
   );
 
@@ -794,23 +937,24 @@ function exportCSV() {
   downloadFile("rekap-materi.csv", "\uFEFF" + csv, "text/csv;charset=utf-8");
 }
 
-function importJSON() {
+async function importJSON() {
   if (!adminUnlocked) return;
   const file = $("importFile").files[0];
   if (!file) return alert("Pilih file cadangan JSON terlebih dahulu.");
   const reader = new FileReader();
-  reader.onload = function() {
+  reader.onload = async function() {
     try {
       const imported = JSON.parse(reader.result);
       if (!Array.isArray(imported)) throw new Error();
       if (!confirm("Data cadangan akan ditambahkan ke data yang ada. Lanjutkan?")) return;
-      const ids = new Set(records.map(r => r.id));
-      imported.forEach(r => {
-        if (!r.id || ids.has(r.id)) r.id = String(Date.now()) + Math.random();
+      const ids = new Set(records.map(r => String(r.id)));
+      for (const r of imported) {
+        if (!r.id || ids.has(String(r.id))) r.id = String(Date.now()) + Math.random();
         records.push(r);
-        ids.add(r.id);
-      });
-      save();
+        ids.add(String(r.id));
+        await postToSheet({ action: "upsert", record: r });
+      }
+      saveCache();
       render();
       alert("Data berhasil dipulihkan.");
     } catch(e) {
@@ -820,16 +964,18 @@ function importJSON() {
   reader.readAsText(file);
 }
 
-function hapusSemua() {
+async function hapusSemua() {
   if (!adminUnlocked) return;
-  if (!confirm("PERINGATAN! Hapus semua data rekap di perangkat ini?")) return;
+  if (!confirm("PERINGATAN! Hapus semua data rekap?")) return;
   if (!confirm("Pastikan sudah mencadangkan data. Yakin hapus seluruh data?")) return;
   records = [];
-  save();
+  saveCache();
+  await postToSheet({ action: "clearAll" });
   render();
 }
 
 renderGuruOptions();
+syncFromSheet();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
