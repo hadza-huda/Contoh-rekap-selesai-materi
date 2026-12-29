@@ -43,19 +43,19 @@
     }
     .landing-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border-radius: 26px;
-      padding: 28px 22px 24px;
+      padding: 28px 20px 24px;
       text-align: center;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.85);
     }
     .landing-logo {
-      width: 112px;
-      height: 112px;
+      width: 108px;
+      height: 108px;
       object-fit: contain;
       margin: 0 auto 14px;
       display: block;
@@ -92,29 +92,39 @@
       text-decoration: none;
     }
 
-    /* Kolom Nama di Halaman Utama (pengganti tombol Bismillah) */
-    .home-name-box {
-      position: relative;
+    /* Baris Nama + Tab Kode di Beranda */
+    .home-lookup-row {
+      display: grid;
+      grid-template-columns: 1.65fr 0.85fr;
+      gap: 8px;
       width: 100%;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       text-align: left;
+    }
+    .home-field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 750;
+      color: var(--green);
+      margin-bottom: 4px;
+      padding-left: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
     .home-name-input {
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 12px;
       border-radius: 12px;
       border: 1.5px solid #1e293b;
       background: #ffffff;
       color: #0f172a;
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 650;
-      text-align: center;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
     .home-name-input:focus {
       outline: 3px solid rgba(22, 163, 74, 0.25);
       border-color: var(--green);
-      text-align: left;
     }
 
     .landing-note {
@@ -264,6 +274,11 @@
     .tab.active { background: var(--green); color: white; border-color: var(--green); }
     .intro { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .guru-kode-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+    }
     .field { display: flex; flex-direction: column; gap: 6px; position: relative; }
     .wide { grid-column: 1 / -1; }
     label { font-size: 13px; font-weight: 650; }
@@ -292,26 +307,40 @@
       top: calc(100% + 4px);
       left: 0;
       right: 0;
+      min-width: 220px;
       background: #fff;
       border: 1px solid #cbd5cc;
       border-radius: 12px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
-      max-height: 210px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      max-height: 220px;
       overflow-y: auto;
-      z-index: 60;
+      z-index: 70;
       text-align: left;
     }
     .suggestion-item {
       padding: 10px 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
       border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
     .suggestion-item:last-child { border-bottom: 0; }
     .suggestion-item:hover {
       background: #ecfdf3;
       color: var(--green);
       font-weight: 650;
+    }
+    .kode-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
     .suggestion-empty {
       padding: 10px 12px;
@@ -355,6 +384,8 @@
     footer { text-align: center; color: var(--muted); font-size: 12px; padding: 18px; }
     @media (max-width: 600px) {
       .grid { grid-template-columns: 1fr; }
+      .guru-kode-row { grid-template-columns: 1fr; }
+      .home-lookup-row { grid-template-columns: 1fr; }
       .panel { padding: 16px; }
       .tabs { display: grid; grid-template-columns: 1fr 1fr; }
       .tab { padding: 10px 7px; }
@@ -373,21 +404,37 @@
     <p class="landing-subtitle">Pengkok, Kedawung, Sragen</p>
     <a class="landing-badge" href="https://maps.google.com/?q=Pengkok,+Kedawung,+Sragen" target="_blank" rel="noopener">📍 Aplikasi Rekap Materi Ajar</a>
 
-    <!-- Kolom Nama Ust/Ustadzah (pengganti tombol Bismillah) -->
-    <div class="home-name-box autocomplete-wrap">
-      <input
-        id="homeGuru"
-        class="home-name-input"
-        type="text"
-        value=""
-        placeholder=""
-        aria-label="Nama Ust/Ustadzah"
-        autocomplete="off"
-      >
-      <div id="homeGuruSuggestions" class="suggestions hidden" role="listbox" aria-label="Pilihan Nama Ust/ah"></div>
+    <!-- Baris Nama + Tab Kode di Beranda -->
+    <div class="home-lookup-row">
+      <div class="autocomplete-wrap">
+        <label class="home-field-label" for="homeGuru">Nama Ust/ah</label>
+        <input
+          id="homeGuru"
+          class="home-name-input"
+          type="text"
+          value=""
+          placeholder=""
+          aria-label="Nama Ust/ah"
+          autocomplete="off"
+        >
+        <div id="homeGuruSuggestions" class="suggestions hidden" role="listbox" aria-label="Pilihan Nama Ust/ah"></div>
+      </div>
+      <div class="autocomplete-wrap">
+        <label class="home-field-label" for="homeKode">Kode</label>
+        <input
+          id="homeKode"
+          class="home-name-input"
+          type="text"
+          value=""
+          placeholder=""
+          aria-label="Kode Ust/ah"
+          autocomplete="off"
+        >
+        <div id="homeKodeSuggestions" class="suggestions hidden" role="listbox" aria-label="Pilihan Kode Ust/ah"></div>
+      </div>
     </div>
 
-    <p class="landing-note">Ketik 2–3 huruf nama Ust/ah di kolom atas untuk memilih</p>
+    <p class="landing-note">Ketik 2–3 huruf nama atau ketik kode Ust/ah di samping</p>
 
     <div class="landing-grid-2">
       <button type="button" class="btn-choice btn-input" id="btnGoInput">📝 INPUT MATERI</button>
@@ -407,7 +454,7 @@
       <button type="button" class="btn-choice btn-copy" id="btnCopyLink">📋 Salin Link</button>
     </div>
 
-    <div class="landing-status" id="landingStatus">Sinkronisasi daftar nama Ust/ah siap…</div>
+    <div class="landing-status" id="landingStatus">Sinkronisasi daftar nama & kode Ust/ah siap…</div>
   </div>
 </section>
 
@@ -432,7 +479,7 @@
     </div>
 
     <section class="panel" id="inputPanel">
-      <p class="intro">Isi laporan setelah kegiatan belajar mengajar. Ketik 2–3 huruf pada kolom Nama Guru untuk memunculkan saran nama dari sheet <b>Nama Ust/ah</b>.</p>
+      <p class="intro">Isi laporan setelah KBM. Anda bisa mengetik 2–3 huruf <b>Nama Guru</b> (kolom B) atau mengisi langsung dari tab <b>Kode</b> (kolom C) pada sheet <b>Nama Ust/ah</b>.</p>
       <form id="materiForm" autocomplete="off">
         <div class="grid">
           <div class="field">
@@ -440,12 +487,23 @@
             <input id="tanggal" name="tanggal" type="date" required>
           </div>
           <div class="field">
-            <label for="guru">Nama Guru *</label>
-            <div class="autocomplete-wrap">
-              <input id="guru" name="namaGuru" type="text" placeholder="Ketik 2–3 huruf nama guru…" autocomplete="off" required>
-              <div id="guruSuggestions" class="suggestions hidden" role="listbox" aria-label="Saran Nama Guru"></div>
+            <div class="guru-kode-row">
+              <div class="field">
+                <label for="guru">Nama Guru *</label>
+                <div class="autocomplete-wrap">
+                  <input id="guru" name="namaGuru" type="text" placeholder="Ketik 2–3 huruf nama…" autocomplete="off" required>
+                  <div id="guruSuggestions" class="suggestions hidden" role="listbox" aria-label="Saran Nama Guru"></div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="kodeGuru">Kode</label>
+                <div class="autocomplete-wrap">
+                  <input id="kodeGuru" name="kodeGuru" type="text" placeholder="Kode" autocomplete="off">
+                  <div id="kodeSuggestions" class="suggestions hidden" role="listbox" aria-label="Saran Kode Guru"></div>
+                </div>
+              </div>
             </div>
-            <span class="hint" id="guruHint">Memuat daftar nama dari sheet Nama Ust/ah…</span>
+            <span class="hint" id="guruHint">Memuat data nama (kolom B) & kode (kolom C) dari sheet Nama Ust/ah…</span>
           </div>
           <div class="field">
             <label for="kelas">Kelas / Jenjang *</label>
@@ -498,7 +556,7 @@
 
     <section class="panel hidden" id="sheetPanel">
       <h2 style="font-size:19px;margin-top:0">Rekapan Materi Ajar</h2>
-      <p class="intro">Rekapan lengkap, ringkasan, dan daftar <b>Nama Ust/ah</b> tersimpan di Google Spreadsheet.</p>
+      <p class="intro">Rekapan lengkap, ringkasan, dan daftar <b>Nama Ust/ah</b> (kolom B: Nama, kolom C: Kode) tersimpan di Google Spreadsheet.</p>
       <p><a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka tab Input Materi, Rekapan Semua, Ringkasan, dan Nama Ust/ah di Google Sheets ↗</a></p>
     </section>
   </main>
@@ -516,11 +574,15 @@
   const landingStatus = document.getElementById('landingStatus');
 
   const homeGuruInput = document.getElementById('homeGuru');
+  const homeKodeInput = document.getElementById('homeKode');
   const homeGuruSuggestions = document.getElementById('homeGuruSuggestions');
+  const homeKodeSuggestions = document.getElementById('homeKodeSuggestions');
 
   const form = document.getElementById('materiForm');
   const guruInput = document.getElementById('guru');
+  const kodeInput = document.getElementById('kodeGuru');
   const guruSuggestions = document.getElementById('guruSuggestions');
+  const kodeSuggestions = document.getElementById('kodeSuggestions');
   const guruHint = document.getElementById('guruHint');
   const statusSelect = document.getElementById('statusMateri');
   const alasanWrap = document.getElementById('alasanWrap');
@@ -529,16 +591,16 @@
   const msg = document.getElementById('message');
   const submitBtn = document.getElementById('submitBtn');
 
-  let daftarNama = [];
+  // Array of { nama, kode }
+  let dataUst = [];
   let deferredPrompt = null;
 
   document.getElementById('tanggal').value = new Date().toLocaleDateString('en-CA');
 
   // ===== NAVIGASI BERANDA <-> APLIKASI =====
   function openApp(tab = 'input') {
-    if (homeGuruInput.value.trim()) {
-      guruInput.value = homeGuruInput.value.trim();
-    }
+    if (homeGuruInput.value.trim()) guruInput.value = homeGuruInput.value.trim();
+    if (homeKodeInput.value.trim()) kodeInput.value = homeKodeInput.value.trim();
     landingScreen.classList.add('hidden');
     appScreen.classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -602,8 +664,8 @@
   }
   document.getElementById('btnCopyLink').addEventListener('click', copyAppLink);
 
-  // ===== AMBIL DAFTAR NAMA DARI SHEET "Nama Ust/ah" =====
-  function parseCSV(text) {
+  // ===== PARSE CSV (KOLOM B = NAMA, KOLOM C = KODE) =====
+  function parseCSVRows(text) {
     const rows = [];
     const lines = text.split(/\r?\n/);
     for (const line of lines) {
@@ -623,17 +685,17 @@
         }
       }
       cells.push(cur.trim());
-      if (cells[0]) rows.push(cells[0]);
+      rows.push(cells);
     }
     return rows;
   }
 
-  async function loadNamaGuru() {
+  async function loadNamaDanKode() {
     try {
-      const cached = localStorage.getItem('darussalam_nama_ust');
+      const cached = localStorage.getItem('darussalam_ust_bc_v1');
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed) && parsed.length) daftarNama = parsed;
+        if (Array.isArray(parsed) && parsed.length) dataUst = parsed;
       }
     } catch (_) {}
 
@@ -642,32 +704,62 @@
       const res = await fetch(url);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const csv = await res.text();
-      const rawNames = parseCSV(csv);
-      const cleaned = rawNames.filter((n, idx) => {
-        const low = n.toLowerCase();
-        if (idx === 0 && (low === 'nama' || low.includes('nama ust') || low === 'nama guru')) return false;
-        return n.length > 0;
-      });
-      if (cleaned.length > 0) {
-        daftarNama = [...new Set(cleaned)];
-        localStorage.setItem('darussalam_nama_ust', JSON.stringify(daftarNama));
-        guruHint.textContent = `Tersedia ${daftarNama.length} nama dari sheet "${NAMA_SHEET_NAME}". Ketik 2–3 huruf untuk memilih.`;
-        landingStatus.textContent = `Sinkronisasi: ${daftarNama.length} nama Ust/ah siap.`;
+      const rows = parseCSVRows(csv);
+
+      const list = [];
+      for (const cols of rows) {
+        const nama = (cols[1] || '').trim(); // Kolom B
+        const kode = (cols[2] || '').trim(); // Kolom C
+        if (!nama && !kode) continue;
+        const lowNama = nama.toLowerCase();
+        const lowKode = kode.toLowerCase();
+        if (lowNama === 'nama' && lowKode === 'kode') continue;
+        if (nama) list.push({ nama, kode });
+      }
+
+      if (list.length > 0) {
+        dataUst = list;
+        localStorage.setItem('darussalam_ust_bc_v1', JSON.stringify(dataUst));
+        guruHint.textContent = `Tersedia ${dataUst.length} data (Nama kolom B & Kode kolom C) dari "${NAMA_SHEET_NAME}".`;
+        landingStatus.textContent = `Sinkronisasi: ${dataUst.length} Ust/ah siap.`;
         return;
       }
     } catch (_) {}
 
-    if (daftarNama.length > 0) {
-      guruHint.textContent = `Menggunakan cache (${daftarNama.length} nama). Ketik 2–3 huruf untuk memilih.`;
-      landingStatus.textContent = `Sinkronisasi: cache lokal (${daftarNama.length} nama).`;
+    if (dataUst.length > 0) {
+      guruHint.textContent = `Menggunakan cache (${dataUst.length} data).`;
+      landingStatus.textContent = `Sinkronisasi: cache lokal (${dataUst.length} data).`;
     } else {
-      guruHint.textContent = `Pastikan sheet "${NAMA_SHEET_NAME}" sudah dibuat di Google Sheets dan berisi daftar nama di kolom A.`;
-      landingStatus.textContent = `Sheet "${NAMA_SHEET_NAME}" belum berisi data / belum bisa diakses.`;
+      guruHint.textContent = `Pastikan sheet "${NAMA_SHEET_NAME}" memiliki Nama di kolom B dan Kode di kolom C.`;
+      landingStatus.textContent = `Sheet "${NAMA_SHEET_NAME}" belum terbaca.`;
     }
   }
 
-  // ===== AUTOCOMPLETE SAAT KETIK 2-3 HURUF (BERANDA & FORM) =====
-  function attachAutocomplete(inputEl, boxEl, onSelectExtra) {
+  // ===== SINKRONISASI NAMA <-> KODE =====
+  function syncByNama(namaVal, targetNameEl, targetKodeEl) {
+    const found = dataUst.find(item => item.nama.toLowerCase() === namaVal.trim().toLowerCase());
+    if (found && found.kode) {
+      targetKodeEl.value = found.kode;
+      homeGuruInput.value = found.nama;
+      homeKodeInput.value = found.kode;
+      guruInput.value = found.nama;
+      kodeInput.value = found.kode;
+    }
+  }
+
+  function syncByKode(kodeVal, targetNameEl, targetKodeEl) {
+    const found = dataUst.find(item => item.kode.toLowerCase() === kodeVal.trim().toLowerCase());
+    if (found) {
+      targetNameEl.value = found.nama;
+      homeGuruInput.value = found.nama;
+      homeKodeInput.value = found.kode;
+      guruInput.value = found.nama;
+      kodeInput.value = found.kode;
+    }
+  }
+
+  // ===== AUTOCOMPLETE NAMA (MIN 2 HURUF) =====
+  function attachNamaAutocomplete(inputEl, boxEl, pairedKodeEl, goToFormOnPick = false) {
     function render(query) {
       const q = query.trim().toLowerCase();
       if (q.length < 2) {
@@ -675,49 +767,106 @@
         boxEl.innerHTML = '';
         return;
       }
-      const matches = daftarNama.filter(nama => nama.toLowerCase().includes(q)).slice(0, 12);
+      const matches = dataUst.filter(item => item.nama.toLowerCase().includes(q)).slice(0, 12);
       boxEl.innerHTML = '';
       if (matches.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'suggestion-empty';
-        empty.textContent = 'Nama tidak ditemukan di daftar. Anda tetap bisa mengetik manual.';
+        empty.textContent = 'Nama tidak ada di kolom B. Anda tetap bisa mengetik manual.';
         boxEl.appendChild(empty);
       } else {
-        matches.forEach(nama => {
-          const item = document.createElement('div');
-          item.className = 'suggestion-item';
-          item.setAttribute('role', 'option');
-          item.textContent = nama;
-          item.addEventListener('mousedown', (e) => {
+        matches.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'suggestion-item';
+          el.setAttribute('role', 'option');
+          el.innerHTML = `<span>${item.nama}</span><span class="kode-pill">${item.kode || '-'}</span>`;
+          el.addEventListener('mousedown', (e) => {
             e.preventDefault();
-            inputEl.value = nama;
+            inputEl.value = item.nama;
+            if (item.kode) pairedKodeEl.value = item.kode;
+            homeGuruInput.value = item.nama;
+            guruInput.value = item.nama;
+            if (item.kode) {
+              homeKodeInput.value = item.kode;
+              kodeInput.value = item.kode;
+            }
             boxEl.classList.add('hidden');
-            if (typeof onSelectExtra === 'function') onSelectExtra(nama);
+            if (goToFormOnPick) openApp('input');
           });
-          boxEl.appendChild(item);
+          boxEl.appendChild(el);
         });
       }
       boxEl.classList.remove('hidden');
     }
 
-    inputEl.addEventListener('input', () => render(inputEl.value));
+    inputEl.addEventListener('input', () => {
+      render(inputEl.value);
+      syncByNama(inputEl.value, inputEl, pairedKodeEl);
+    });
     inputEl.addEventListener('focus', () => {
       if (inputEl.value.trim().length >= 2) render(inputEl.value);
     });
   }
 
-  attachAutocomplete(homeGuruInput, homeGuruSuggestions, (nama) => {
-    guruInput.value = nama;
-    openApp('input');
-  });
-  attachAutocomplete(guruInput, guruSuggestions, (nama) => {
-    homeGuruInput.value = nama;
-  });
+  // ===== AUTOCOMPLETE KODE (KOLOM C) =====
+  function attachKodeAutocomplete(inputEl, boxEl, pairedNamaEl, goToFormOnPick = false) {
+    function render(query) {
+      const q = query.trim().toLowerCase();
+      if (q.length < 1) {
+        boxEl.classList.add('hidden');
+        boxEl.innerHTML = '';
+        return;
+      }
+      const matches = dataUst.filter(item => item.kode.toLowerCase().includes(q)).slice(0, 12);
+      boxEl.innerHTML = '';
+      if (matches.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'suggestion-empty';
+        empty.textContent = 'Kode tidak ditemukan di kolom C.';
+        boxEl.appendChild(empty);
+      } else {
+        matches.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'suggestion-item';
+          el.setAttribute('role', 'option');
+          el.innerHTML = `<span class="kode-pill">${item.kode}</span><span>${item.nama}</span>`;
+          el.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            inputEl.value = item.kode;
+            pairedNamaEl.value = item.nama;
+            homeKodeInput.value = item.kode;
+            kodeInput.value = item.kode;
+            homeGuruInput.value = item.nama;
+            guruInput.value = item.nama;
+            boxEl.classList.add('hidden');
+            if (goToFormOnPick) openApp('input');
+          });
+          boxEl.appendChild(el);
+        });
+      }
+      boxEl.classList.remove('hidden');
+    }
+
+    inputEl.addEventListener('input', () => {
+      render(inputEl.value);
+      syncByKode(inputEl.value, pairedNamaEl, inputEl);
+    });
+    inputEl.addEventListener('focus', () => {
+      if (inputEl.value.trim().length >= 1) render(inputEl.value);
+    });
+  }
+
+  attachNamaAutocomplete(homeGuruInput, homeGuruSuggestions, homeKodeInput, true);
+  attachKodeAutocomplete(homeKodeInput, homeKodeSuggestions, homeGuruInput, true);
+  attachNamaAutocomplete(guruInput, guruSuggestions, kodeInput, false);
+  attachKodeAutocomplete(kodeInput, kodeSuggestions, guruInput, false);
 
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.autocomplete-wrap')) {
       homeGuruSuggestions.classList.add('hidden');
+      homeKodeSuggestions.classList.add('hidden');
       guruSuggestions.classList.add('hidden');
+      kodeSuggestions.classList.add('hidden');
     }
   });
 
@@ -740,6 +889,7 @@
       document.getElementById('tanggal').value = new Date().toLocaleDateString('en-CA');
       updateStatusFields();
       guruSuggestions.classList.add('hidden');
+      kodeSuggestions.classList.add('hidden');
       msg.className = 'status';
     }, 0);
   });
@@ -766,9 +916,19 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
+
+    // Jika pengguna hanya mengisi Kode, isi otomatis Nama Guru dari lookup bila ada
+    let namaFinal = form.elements.namaGuru.value.trim();
+    const kodeFinal = form.elements.kodeGuru.value.trim();
+    if (!namaFinal && kodeFinal) {
+      const match = dataUst.find(item => item.kode.toLowerCase() === kodeFinal.toLowerCase());
+      namaFinal = match ? match.nama : `Kode ${kodeFinal}`;
+    }
+
     const data = {
       tanggal: form.elements.tanggal.value,
-      namaGuru: form.elements.namaGuru.value.trim(),
+      namaGuru: namaFinal,
+      kodeGuru: kodeFinal,
       kelasJenjang: form.elements.kelasJenjang.value.trim(),
       mataPelajaran: form.elements.mataPelajaran.value.trim(),
       jamPelajaran: form.elements.jamPelajaran.value.trim(),
@@ -800,7 +960,7 @@
     }
   });
 
-  loadNamaGuru();
+  loadNamaDanKode();
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW gagal:', err)));
