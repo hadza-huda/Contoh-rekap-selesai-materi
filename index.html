@@ -754,7 +754,11 @@ $("tanggal").value = new Date().toLocaleDateString("en-CA");
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&","<":"<",">":">",'"':""","'":"'"
+    "&": "&",
+    "<": "<",
+    ">": ">",
+    '"': """,
+    "'": "'"
   }[c]));
 }
 
