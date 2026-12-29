@@ -492,13 +492,13 @@ footer {
       <div class="cover-actions">
         <button type="button" id="btnBukaAdminCover" class="btn-admin-cover">🔒 Tab Admin</button>
         <button type="button" class="btn-share-cover" onclick="bagikanAplikasi()">📤 Share Aplikasi</button>
-        <button type="button" id="btnInstallCover" class="btn-install-cover" onclick="installPWA()">📲 Install Android</button>
+        <button type="button" id="btnInstallCover" class="btn-install-cover" onclick="installPWA()">📲 Install</button>
       </div>
 
       <div class="cover-footer-share">
         <div class="share-footer-row">
           <button type="button" class="btn-share-main" onclick="bagikanAplikasi()">📤 Share (WA / Bluetooth / Lainnya)</button>
-          <button type="button" id="btnInstallFooter" class="btn-install-footer" onclick="installPWA()">📲 Install Android</button>
+          <button type="button" id="btnInstallFooter" class="btn-install-footer" onclick="installPWA()">📲 Install</button>
         </div>
         <div class="share-footer-row">
           <a
@@ -534,7 +534,7 @@ footer {
         rel="noopener noreferrer"
       >📍 Google Maps</a>
       <button type="button" class="secondary" onclick="bagikanAplikasi()">📤 Share Aplikasi</button>
-      <button type="button" id="btnInstallApp" class="gold" onclick="installPWA()">📲 Install Android</button>
+      <button type="button" id="btnInstallApp" class="gold" onclick="installPWA()">📲 Install</button>
       <button type="button" class="secondary" onclick="kembaliKeCover()">Ganti Nama / Halaman Utama</button>
     </div>
   </header>
@@ -856,8 +856,9 @@ async function installPWA() {
     return;
   }
   alert(
-    "Untuk menginstal " + APP_NAME + " di HP Android:\n" +
-    "• Ketuk menu titik tiga (⋮) di Chrome lalu pilih 'Instal aplikasi' atau 'Tambahkan ke layar utama'."
+    "Untuk menginstal " + APP_NAME + " di HP:\n" +
+    "• Android (Chrome): ketuk menu titik tiga (⋮) lalu pilih 'Instal aplikasi' atau 'Tambahkan ke layar utama'.\n" +
+    "• iPhone (Safari): ketuk Share lalu pilih 'Tambah ke Layar Utama'."
   );
 }
 
