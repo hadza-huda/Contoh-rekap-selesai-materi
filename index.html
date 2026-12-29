@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14532d">
   <meta name="description" content="Aplikasi input dan rekap materi ajar Ma'had Al Islam Darussalam Pengkok, Kedawung, Sragen">
-  <link rel="manifest" href="manifest.json?v=2">
-  <link rel="shortcut icon" type="image/png" href="./icon-192.png?v=2">
-  <link rel="icon" type="image/png" sizes="32x32" href="./LOGO.png?v=2">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2">
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2">
-  <link rel="apple-touch-icon" href="./icon-192.png?v=2">
+  <link rel="manifest" href="manifest.json?v=3">
+  <link rel="shortcut icon" type="image/png" href="./favicon.png?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=3">
+  <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=3">
+  <link rel="apple-touch-icon" href="./favicon.png?v=3">
   <title>Rekap Materi Ajar | Ma'had Al Islam Darussalam</title>
   <style>
     :root {
@@ -579,7 +579,7 @@
     </div>
 
     <div class="landing-footer-actions">
-      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">🔒 Buka Sheets</a>
+      <a class="btn-pill btn-admin" href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU" target="_blank" rel="noopener">🔒 Buka Sheets</a>
       <button type="button" class="btn-pill btn-install" id="btnInstallApp">📲 Install Android</button>
       <button type="button" class="btn-pill btn-wa" id="btnShareWa">💬 Share WhatsApp</button>
     </div>
@@ -702,7 +702,7 @@
       </form>
       <div class="linkbox">
         Database Google Sheets:
-        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar</a>
+        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU" target="_blank" rel="noopener">Buka Spreadsheet Rekap Materi Ajar</a>
       </div>
     </section>
 
@@ -731,7 +731,7 @@
 
       <div class="rekap-meta">
         <span id="rekapSummary">Memuat data rekapan…</span>
-        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU/edit" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
+        <a href="https://docs.google.com/spreadsheets/d/1_FyytS79qgap-2YeWCn0n2Okb8q7OnIkYIuwT1IxKAU" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
       </div>
 
       <div class="table-wrap">
@@ -1241,209 +1241,4 @@
       targetNameEl.value = found.nama;
       homeGuruInput.value = found.nama;
       homeKodeInput.value = found.kode;
-      guruInput.value = found.nama;
-      kodeInput.value = found.kode;
-    }
-  }
-
-  function attachNamaAutocomplete(inputEl, boxEl, pairedKodeEl, options = {}) {
-    const { goToFormOnPick = false, filterRekapOnPick = false } = options;
-    function render(query) {
-      const q = query.trim().toLowerCase();
-      if (q.length < 2) {
-        boxEl.classList.add('hidden');
-        boxEl.innerHTML = '';
-        return;
-      }
-      const matches = dataUst.filter(item => item.nama.toLowerCase().includes(q)).slice(0, 12);
-      boxEl.innerHTML = '';
-      if (matches.length === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'suggestion-empty';
-        empty.textContent = 'Nama tidak ada di kolom B. Anda tetap bisa mengetik manual.';
-        boxEl.appendChild(empty);
-      } else {
-        matches.forEach(item => {
-          const el = document.createElement('div');
-          el.className = 'suggestion-item';
-          el.setAttribute('role', 'option');
-          el.innerHTML = `<span>${escapeHtml(item.nama)}</span><span class="kode-pill">${escapeHtml(item.kode || '-')}</span>`;
-          el.addEventListener('mousedown', (e) => {
-            e.preventDefault();
-            inputEl.value = item.nama;
-            if (pairedKodeEl && item.kode) pairedKodeEl.value = item.kode;
-            if (!filterRekapOnPick) {
-              homeGuruInput.value = item.nama;
-              guruInput.value = item.nama;
-              if (item.kode) {
-                homeKodeInput.value = item.kode;
-                kodeInput.value = item.kode;
-              }
-            }
-            boxEl.classList.add('hidden');
-            if (goToFormOnPick) openApp('input');
-            if (filterRekapOnPick) renderRekapTable();
-          });
-          boxEl.appendChild(el);
-        });
-      }
-      boxEl.classList.remove('hidden');
-    }
-
-    inputEl.addEventListener('input', () => {
-      render(inputEl.value);
-      if (filterRekapOnPick) {
-        renderRekapTable();
-      } else if (pairedKodeEl) {
-        syncByNama(inputEl.value, inputEl, pairedKodeEl);
-      }
-    });
-    inputEl.addEventListener('focus', () => {
-      if (inputEl.value.trim().length >= 2) render(inputEl.value);
-    });
-  }
-
-  function attachKodeAutocomplete(inputEl, boxEl, pairedNamaEl, goToFormOnPick = false) {
-    function render(query) {
-      const q = query.trim().toLowerCase();
-      if (q.length < 1) {
-        boxEl.classList.add('hidden');
-        boxEl.innerHTML = '';
-        return;
-      }
-      const matches = dataUst.filter(item => item.kode.toLowerCase().includes(q)).slice(0, 12);
-      boxEl.innerHTML = '';
-      if (matches.length === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'suggestion-empty';
-        empty.textContent = 'Kode tidak ditemukan di kolom C.';
-        boxEl.appendChild(empty);
-      } else {
-        matches.forEach(item => {
-          const el = document.createElement('div');
-          el.className = 'suggestion-item';
-          el.setAttribute('role', 'option');
-          el.innerHTML = `<span class="kode-pill">${escapeHtml(item.kode)}</span><span>${escapeHtml(item.nama)}</span>`;
-          el.addEventListener('mousedown', (e) => {
-            e.preventDefault();
-            inputEl.value = item.kode;
-            pairedNamaEl.value = item.nama;
-            homeKodeInput.value = item.kode;
-            kodeInput.value = item.kode;
-            homeGuruInput.value = item.nama;
-            guruInput.value = item.nama;
-            boxEl.classList.add('hidden');
-            if (goToFormOnPick) openApp('input');
-          });
-          boxEl.appendChild(el);
-        });
-      }
-      boxEl.classList.remove('hidden');
-    }
-
-    inputEl.addEventListener('input', () => {
-      render(inputEl.value);
-      syncByKode(inputEl.value, pairedNamaEl, inputEl);
-    });
-    inputEl.addEventListener('focus', () => {
-      if (inputEl.value.trim().length >= 1) render(inputEl.value);
-    });
-  }
-
-  attachNamaAutocomplete(homeGuruInput, homeGuruSuggestions, homeKodeInput, { goToFormOnPick: true });
-  attachKodeAutocomplete(homeKodeInput, homeKodeSuggestions, homeGuruInput, true);
-  attachNamaAutocomplete(guruInput, guruSuggestions, kodeInput, { goToFormOnPick: false });
-  attachKodeAutocomplete(kodeInput, kodeSuggestions, guruInput, false);
-  attachNamaAutocomplete(rekapGuruFilter, rekapGuruSuggestions, null, { filterRekapOnPick: true });
-
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.autocomplete-wrap')) {
-      homeGuruSuggestions.classList.add('hidden');
-      homeKodeSuggestions.classList.add('hidden');
-      guruSuggestions.classList.add('hidden');
-      kodeSuggestions.classList.add('hidden');
-      rekapGuruSuggestions.classList.add('hidden');
-    }
-  });
-
-  function updateStatusFields() {
-    const no = statusSelect.value === 'Tidak Selesai';
-    alasanWrap.classList.toggle('hidden', !no);
-    belumWrap.classList.toggle('hidden', !no);
-    alasan.required = no;
-  }
-  statusSelect.addEventListener('change', updateStatusFields);
-
-  function showMessage(text, type) {
-    msg.textContent = text;
-    msg.className = 'status show ' + type;
-  }
-
-  form.addEventListener('reset', () => {
-    setTimeout(() => {
-      document.getElementById('tanggal').value = new Date().toLocaleDateString('en-CA');
-      updateStatusFields();
-      guruSuggestions.classList.add('hidden');
-      kodeSuggestions.classList.add('hidden');
-      msg.className = 'status';
-    }, 0);
-  });
-
-  function sendToAppsScript(data) {
-    return jsonpRequest({ ...data, action: 'submit' });
-  }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-
-    let namaFinal = form.elements.namaGuru.value.trim();
-    const kodeFinal = form.elements.kodeGuru.value.trim();
-    if (!namaFinal && kodeFinal) {
-      const match = dataUst.find(item => item.kode.toLowerCase() === kodeFinal.toLowerCase());
-      namaFinal = match ? match.nama : `Kode ${kodeFinal}`;
-    }
-
-    const data = {
-      tanggal: form.elements.tanggal.value,
-      namaGuru: namaFinal,
-      kodeGuru: kodeFinal,
-      kelasJenjang: form.elements.kelasJenjang.value.trim(),
-      mataPelajaran: form.elements.mataPelajaran.value.trim(),
-      jamPelajaran: form.elements.jamPelajaran.value.trim(),
-      babMateri: form.elements.babMateri.value.trim(),
-      status: form.elements.status.value,
-      alasan: form.elements.alasan.value.trim(),
-      materiBelumSelesai: form.elements.materiBelumSelesai.value.trim(),
-      rencanaTindakLanjut: form.elements.rencanaTindakLanjut.value.trim(),
-      waktuInput: new Date().toISOString(),
-      idPengiriman: (window.crypto && crypto.randomUUID)
-        ? crypto.randomUUID()
-        : ('laporan-' + Date.now() + '-' + Math.random().toString(36).slice(2))
-    };
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Mengirim…';
-    showMessage('Menghubungi Google Sheets…', 'info');
-    try {
-      const result = await sendToAppsScript(data);
-      if (!result || result.success !== true) {
-        throw new Error(result && result.message ? result.message : 'Server tidak mengonfirmasi penyimpanan.');
-      }
-      showMessage((result.duplicate ? 'Laporan ini sudah pernah tersimpan. ' : 'Berhasil! ') + result.message + (result.row ? ' (Baris ' + result.row + ')' : ''), 'ok');
-      form.reset();
-    } catch (err) {
-      showMessage('BELUM TERSIMPAN: ' + err.message + ' Pastikan Code.gs terbaru sudah di-deploy sebagai New version pada deployment yang sama.', 'err');
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Kirim Laporan';
-    }
-  });
-
-  loadAllMasterData();
-
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW gagal:', err)));
-  }
-</script>
-</body>
-</html>
+      guruInput.value
